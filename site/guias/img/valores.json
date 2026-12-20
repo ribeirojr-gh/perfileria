@@ -1,0 +1,39 @@
+{
+  "rw": [
+    {
+      "rw": 0.03,
+      "net_pay_m": 74.5,
+      "avg_sw": 0.32858168995720605,
+      "avisos": []
+    },
+    {
+      "rw": 0.04,
+      "net_pay_m": 66.0,
+      "avg_sw": 0.3453250214489213,
+      "avisos": [
+        "Sw > 1 em 12% das amostras de reservatório (limitada a 1): confira Rw, m e a unidade de RT."
+      ]
+    },
+    {
+      "rw": 0.05,
+      "net_pay_m": 54.0,
+      "avg_sw": 0.33176658304830003,
+      "avisos": [
+        "Sw > 1 em 19% das amostras de reservatório (limitada a 1): confira Rw, m e a unidade de RT."
+      ]
+    },
+    {
+      "rw": 0.06,
+      "net_pay_m": 49.5,
+      "avg_sw": 0.3387217864073887,
+      "avisos": [
+        "Sw > 1 em 35% das amostras de reservatório (limitada a 1): confira Rw, m e a unidade de RT."
+      ]
+    }
+  ],
+  "dts": {
+    "n": "600 de 600",
+    "mediana": "204,2 µs/ft",
+    "rmse": "14,8 µs/ft (0,123 km/s)"
+  }
+}

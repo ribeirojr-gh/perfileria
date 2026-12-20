@@ -1,0 +1,26 @@
+<h2>4. Carregar um poço</h2>
+<p class="lead">Dois caminhos na tela Início: um poço de demonstração ou o seu arquivo LAS.</p>
+<h3>4.1 Poço de demonstração</h3>
+<p>Escolha um dos três poços sintéticos (SYN-01, SYN-02, SYN-03; 600 amostras cada, de 2 000 a 2 299,5 m) no seletor (1) e clique em <b>Usar o poço de demonstração</b> (2). O programa cria o poço, ele vira o poço ativo e a interface vai para a tela Poço.</p>
+<p>Os poços de demonstração são gerados por um simulador do projeto, que conhece a resposta verdadeira (volume de argila, porosidade e saturação). Servem para aprender a interface e para os testes. Eles não são parecidos com nenhum campo real, e um bom resultado neles não diz nada sobre o seu poço.</p>
+<h3>4.2 Enviar o seu arquivo LAS</h3>
+<ol>
+<li>Arraste o arquivo para a zona tracejada (3) ou clique em <b>Escolher arquivo .las</b>.</li>
+<li>Aguarde a mensagem "Enviando e lendo…". Em arquivos grandes isso leva alguns segundos.</li>
+<li>Se o arquivo for aceito, a tela Poço abre com o resumo, os avisos de qualidade e as curvas.</li>
+</ol>
+<p>Limites do envio (item 4 da figura do capítulo 3):</p>
+<table>
+<thead><tr><th>Limite</th><th>Valor</th></tr></thead>
+<tbody>
+<tr><td>Tamanho do arquivo</td><td>50 MB</td></tr>
+<tr><td>Linhas</td><td>500 000</td></tr>
+<tr><td>Curvas</td><td>200</td></tr>
+<tr><td>Formato</td><td>extensão .las; LAS 1.2 ou 2.0; valor nulo −999,25 tratado como vazio</td></tr>
+<tr><td>Poços na memória</td><td>20 (o mais antigo é descartado)</td></tr>
+</tbody></table>
+<p>O servidor confere tudo de novo: o aviso do navegador é só uma cortesia. Há ainda um teto de 20 milhões de valores (linhas vezes curvas), para um arquivo muito largo não esgotar a memória.</p>
+<h3>4.3 Quando o arquivo é recusado</h3>
+<p>Um arquivo que não é LAS, está vazio, é binário ou passa dos limites gera uma mensagem em português na faixa vermelha, e nada muda no poço ativo.</p>
+{{FIG:inicio-erro|Faixa vermelha de erro com a mensagem: o arquivo não parece um LAS, faltam as seções Version, Curve e ASCII|Mensagem (1) ao enviar um arquivo de texto que não é LAS.}}
+<p>O programa nunca lê o conteúdo do arquivo como caminho ou endereço: um arquivo com o texto <code>/etc/passwd</code> é apenas "não parece um LAS". A lista completa de mensagens está no capítulo 14.</p>

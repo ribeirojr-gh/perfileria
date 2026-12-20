@@ -1,0 +1,4 @@
+# Montagem do site: Pillow (tamanho e conversão das imagens), pandas e scipy (números lidos de results/*.csv)
+pillow>=10
+pandas>=2
+scipy>=1.11

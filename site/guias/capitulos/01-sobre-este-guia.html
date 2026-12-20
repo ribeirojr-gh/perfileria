@@ -1,0 +1,14 @@
+<h2>1. Sobre este guia</h2>
+<p class="lead">O que o PerfilerIA faz, para quem este guia foi escrito e como ler as figuras.</p>
+<p>O PerfilerIA é um programa que roda no seu próprio computador e abre numa janela do navegador. Você entrega um arquivo de perfil de poço (formato LAS), o programa mostra as curvas, avisa de problemas de qualidade, calcula volume de argila (Vsh), porosidade efetiva (PHIE), saturação de água (Sw) e espessura útil (net pay), prevê a onda S (DTS) quando o poço não a tem e exporta o resultado em CSV ou LAS.</p>
+<p>Este guia é para quem já conhece perfis de poço (petrofísicos, geólogos, estudantes de pós-graduação) e quer saber como usar cada tela, o que cada número significa e onde o programa deixa de ser confiável. Ele não ensina petrofísica: o glossário do capítulo 15 só lembra os termos usados.</p>
+
+<h3>1.1 O que as telas fazem e o que ainda não fazem</h3>
+<p>A versão {{VERSION}} tem <b>seis telas</b>: Início, Poço, Interpretação, Previsão de DTS, Sobre os modelos e Exportar. Há também um núcleo de pesquisa por trás (inversão de resistividade horizontal e vertical em areias laminadas, modelos híbridos de física mais IA para Sw, intervalo de incerteza P10 a P90). Esse núcleo foi testado em poços sintéticos, mas <b>não tem tela</b> na versão {{VERSION}}: o capítulo 12 explica o que ele mostrou e por que não aparece nas telas.</p>
+<div class="aviso"><strong>Regra deste guia.</strong> Só descrevemos como função o que existe nas telas e foi testado. Cada afirmação aponta para o código ou o teste que a sustenta, no arquivo <code>site/guias/RASTREIO.md</code> do projeto. O que é limite ou ressalva vem marcado em caixa amarela, como esta.</div>
+
+<h3>1.2 Como ler as figuras</h3>
+<p>As capturas de tela são da interface real, com o <b>poço de demonstração</b>, que é sintético: os números não descrevem nenhum campo. Círculos numerados em verde e amarelo marcam os elementos citados no texto. Quando uma captura mostra um valor (por exemplo, net pay de 74,5 m), ele é ilustrativo e só serve para mostrar onde cada informação aparece.</p>
+
+<h3>1.3 Estado do produto</h3>
+<p>A versão {{VERSION}} é a revisão de marca da 1.0: o programa passou a se chamar PerfilerIA e ganhou uma logo nova. Mudaram o nome, a logo e o número da versão. Os cálculos e o modelo de DTS são os da 1.0, e o modelo não foi retreinado. Este guia foi gerado em {{DATA}}. Responsável pelo produto: <span class="xxx">XXX</span>. Canal de suporte: <span class="xxx">XXX</span>. Os selos XXX marcam o que ainda não tem dado real; nada foi inventado no lugar.</p>

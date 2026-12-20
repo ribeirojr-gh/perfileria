@@ -1,0 +1,156 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:04.192
+Neste tutorial, você vai calcular
+o volume de argila, a porosidade,
+
+2
+00:00:04.192 --> 00:00:06.326
+a saturação de água e o net pay.
+
+3
+00:00:06.476 --> 00:00:10.370
+Os dados são ilustrativos, e a
+voz é sintetizada localmente.
+
+4
+00:00:11.183 --> 00:00:16.329
+A tela Interpretação calcula Vsh,
+porosidade efetiva, Sw e net pay.
+
+5
+00:00:16.479 --> 00:00:20.543
+Campos em branco usam o padrão,
+ou são estimados no próprio poço.
+
+6
+00:00:21.550 --> 00:00:25.220
+O volume de argila, Vsh,
+parte do índice de GR.
+
+7
+00:00:25.370 --> 00:00:28.876
+Escolha o método: Larionov,
+linear, Clavier ou Stieber.
+
+8
+00:00:29.883 --> 00:00:33.313
+A porosidade vem da densidade
+e do neutrão, com a densidade
+
+9
+00:00:33.313 --> 00:00:35.007
+da matriz e a do fluido.
+
+10
+00:00:35.157 --> 00:00:38.403
+A porosidade efetiva
+desconta o efeito da argila.
+
+11
+00:00:39.417 --> 00:00:43.726
+Na saturação de água, escolha o modelo:
+Archie, Simandoux ou Indonésia.
+
+12
+00:00:43.876 --> 00:00:47.668
+O Archie supõe rocha limpa. Os
+outros dois corrigem a argila, e
+
+13
+00:00:47.668 --> 00:00:49.954
+usam a resistividade do folhelho.
+
+14
+00:00:50.104 --> 00:00:54.905
+O Rw, a resistividade da água, nasce
+em branco: o programa não o adivinha.
+
+15
+00:00:55.055 --> 00:01:00.416
+Sem ele, o cálculo usa 0,05 ohm·m,
+um valor ilustrativo, e avisa.
+
+16
+00:01:01.417 --> 00:01:07.392
+Por fim, os cortes do net pay: Vsh máximo,
+porosidade efetiva mínima e Sw máxima.
+
+17
+00:01:08.417 --> 00:01:09.928
+Clique em Calcular.
+
+18
+00:01:10.078 --> 00:01:13.833
+O resumo traz o net pay, o
+reservatório, a espessura bruta e as
+
+19
+00:01:13.833 --> 00:01:16.398
+médias, calculadas só sobre o net pay.
+
+20
+00:01:16.548 --> 00:01:20.268
+E o aviso do cálculo lembra
+que o Rw não foi informado.
+
+21
+00:01:21.283 --> 00:01:25.434
+As trilhas mostram o GR com o Vsh
+em amarelo, a resistividade, a
+
+22
+00:01:25.434 --> 00:01:28.004
+densidade com o neutrão e o sônico.
+
+23
+00:01:28.154 --> 00:01:32.785
+E, na última trilha, a Sw, a porosidade
+efetiva e o net pay em amarelo.
+
+24
+00:01:33.617 --> 00:01:40.640
+Agora, informe o Rw. Aqui, 0,05 ohm·m, só
+como exemplo ilustrativo. O aviso some.
+
+25
+00:01:40.790 --> 00:01:43.662
+Troque o modelo para
+Simandoux e calcule de novo.
+
+26
+00:01:44.833 --> 00:01:49.028
+O resumo muda, e a tabela de parâmetros
+mostra a origem de cada valor:
+
+27
+00:01:49.028 --> 00:01:51.605
+informado, padrão ou estimado no poço.
+
+28
+00:01:52.617 --> 00:01:54.085
+Recapitulando:
+
+29
+00:01:54.235 --> 00:01:56.986
+o Vsh parte do índice de GR,
+
+30
+00:01:57.136 --> 00:02:00.161
+a Sw sai de Archie,
+Simandoux ou Indonésia,
+
+31
+00:02:00.311 --> 00:02:04.085
+o Rw é informação sua, e o
+padrão é só ilustrativo,
+
+32
+00:02:04.235 --> 00:02:08.339
+e o net pay vem dos cortes
+de Vsh, porosidade e Sw.
+
+33
+00:02:08.489 --> 00:02:11.694
+No próximo tutorial: a previsão de DTS.

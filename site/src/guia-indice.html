@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+{{> head}}
+  </head>
+  <body>
+{{> header}}
+    <!-- Índice do guia do usuário online. A lista de capítulos vem de scripts/guia_online.py. -->
+    <main id="main">
+      <section class="page-head" aria-labelledby="hero-title">
+        <div class="container">
+          <p class="pill">{{ICON_BOOK}}<span>Guia do usuário</span></p>
+          <h1 id="hero-title">Do arquivo LAS à exportação, <span class="accent">tela por tela.</span></h1>
+          <p class="page-lead">O mesmo conteúdo do guia em PDF: instalar, carregar um poço, conferir a qualidade das curvas, interpretar, prever a onda S, exportar, e os limites de cada resultado.</p>
+          <div class="actions">
+            <a class="btn btn-primary btn-arrow" href="instalar-e-abrir/">Começar pela instalação</a>
+            <a class="btn btn-outline" href="{{GUIDE_HREF}}">{{ICON_DOWNLOAD}}Guia em PDF</a>
+          </div>
+        </div>
+      </section>
+      <section class="section-tight" aria-labelledby="cap-title">
+        <div class="container guia">
+          <h2 id="cap-title">Capítulos</h2>
+{{CHAP_LISTA}}
+          <div class="notice"><strong>Dados ilustrativos.</strong> As telas mostradas usam poços sintéticos de demonstração, não dados de campo.</div>
+          <p class="fonte">Dados dos resultados: {{FORCE_ATRIBUICAO}}</p>
+        </div>
+      </section>
+    </main>
+{{> footer}}
+  </body>
+</html>

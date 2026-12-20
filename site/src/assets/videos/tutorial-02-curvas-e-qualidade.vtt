@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:03.592
+Neste tutorial, você vai
+conferir as curvas de um poço e
+
+2
+00:00:03.592 --> 00:00:05.745
+entender os avisos de qualidade.
+
+3
+00:00:05.895 --> 00:00:09.789
+Os dados são ilustrativos, e a
+voz é sintetizada localmente.
+
+4
+00:00:10.617 --> 00:00:15.791
+Na tela Poço, a tabela lista as curvas: o
+mnemônico do arquivo e o nome padronizado.
+
+5
+00:00:15.941 --> 00:00:20.287
+O nome padronizado mostra como o
+programa reconheceu cada curva.
+
+6
+00:00:20.437 --> 00:00:24.090
+Depois vêm a unidade, quantos
+valores são válidos, a porcentagem
+
+7
+00:00:24.090 --> 00:00:25.988
+válida, o mínimo e o máximo.
+
+8
+00:00:26.138 --> 00:00:32.656
+Confira se as unidades e as faixas fazem
+sentido: o GR em gAPI, o DT em µs/ft.
+
+9
+00:00:33.683 --> 00:00:37.827
+A interpretação precisa
+de GR, RHOB, NPHI e RT.
+
+10
+00:00:37.977 --> 00:00:41.177
+A previsão de DTS usa essas e mais o DT.
+
+11
+00:00:42.183 --> 00:00:47.149
+Abaixo, o perfil das curvas medidas: GR,
+resistividade em escala logarítmica,
+
+12
+00:00:47.149 --> 00:00:49.449
+densidade com neutrão e sônico.
+
+13
+00:00:49.599 --> 00:00:53.163
+O amarelo entre a densidade e o
+neutrão marca o cruzamento:
+
+14
+00:00:53.163 --> 00:00:55.516
+indício de baixa densidade ou gás.
+
+15
+00:00:56.317 --> 00:00:59.671
+Acima da tabela, o QC.
+Neste poço, nenhum aviso.
+
+16
+00:00:59.821 --> 00:01:04.116
+Ou seja, as faixas, a continuidade
+da profundidade e os valores nulos
+
+17
+00:01:04.116 --> 00:01:05.973
+estão dentro do esperado.
+
+18
+00:01:06.983 --> 00:01:11.771
+Agora, um arquivo com defeitos, feito
+de propósito. Ele também é ilustrativo.
+
+19
+00:01:11.921 --> 00:01:16.929
+Nele, o NPHI está em porcentagem, e o
+DT tem quase todos os valores nulos.
+
+20
+00:01:17.079 --> 00:01:19.312
+Envie o arquivo pela tela Início.
+
+21
+00:01:20.117 --> 00:01:22.548
+Agora o QC mostra dois avisos.
+
+22
+00:01:22.698 --> 00:01:26.013
+O NPHI está fora da faixa
+plausível, e o programa pede
+
+23
+00:01:26.013 --> 00:01:28.093
+para você conferir a unidade.
+
+24
+00:01:28.243 --> 00:01:32.043
+E o DT tem mais de cinquenta
+por cento de valores nulos.
+
+25
+00:01:32.193 --> 00:01:36.238
+Na tabela, a unidade do NPHI é
+porcentagem, e o DT tem só vinte
+
+26
+00:01:36.238 --> 00:01:38.400
+por cento de valores válidos.
+
+27
+00:01:39.417 --> 00:01:44.124
+Repare: o QC só avisa. Ele não corrige
+a unidade nem preenche os nulos.
+
+28
+00:01:44.274 --> 00:01:47.528
+Se for preciso, corrija o
+arquivo e envie de novo.
+
+29
+00:01:48.550 --> 00:01:50.019
+Recapitulando:
+
+30
+00:01:50.169 --> 00:01:53.578
+leia a tabela de curvas, com
+as unidades e as faixas,
+
+31
+00:01:53.728 --> 00:01:55.046
+olhe o perfil,
+
+32
+00:01:55.196 --> 00:01:57.127
+leia os avisos de QC,
+
+33
+00:01:57.277 --> 00:01:59.447
+e corrija o arquivo, se preciso.
+
+34
+00:01:59.597 --> 00:02:03.062
+No próximo tutorial: a
+interpretação petrofísica.

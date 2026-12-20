@@ -1,0 +1,146 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:05.377
+Neste tutorial, você vai prever o DTS e
+ler os limites do modelo, sem exagero.
+
+2
+00:00:05.527 --> 00:00:09.421
+Os dados são ilustrativos, e a
+voz é sintetizada localmente.
+
+3
+00:00:10.250 --> 00:00:14.433
+O DTS é o tempo de trânsito da
+onda S. A tela estima o DTS a
+
+4
+00:00:14.433 --> 00:00:16.475
+partir das outras curvas.
+
+5
+00:00:16.625 --> 00:00:19.755
+Ela serve quando o poço
+não tem sônico dipolar.
+
+6
+00:00:20.783 --> 00:00:24.942
+O escopo vem da ficha do modelo:
+arenitos e folhelhos do tipo Mar
+
+7
+00:00:24.942 --> 00:00:27.354
+do Norte, do conjunto FORCE 2020.
+
+8
+00:00:27.504 --> 00:00:32.094
+Não foi validado em carbonatos, em
+rochas ígneas, nem fora do Mar do Norte.
+
+9
+00:00:32.244 --> 00:00:36.063
+Fora das faixas vistas no treino,
+a previsão é extrapolação.
+
+10
+00:00:37.083 --> 00:00:41.954
+O modelo precisa de cinco
+curvas: DT, GR, RHOB, NPHI e RT.
+
+11
+00:00:42.104 --> 00:00:44.187
+Clique em Prever DTS.
+
+12
+00:00:44.337 --> 00:00:50.840
+O resultado traz quantas amostras
+foram previstas, a mediana do DTS
+
+13
+00:00:50.840 --> 00:00:56.285
+e o erro típico do modelo: 14,8
+µs/ft, ou 0,123 km/s.
+
+14
+00:00:56.435 --> 00:01:01.370
+Esse erro é a mediana entre poços do
+FORCE 2020. Ele não é o erro deste poço:
+
+15
+00:01:01.370 --> 00:01:04.042
+aqui não há DTS medido para comparar.
+
+16
+00:01:05.050 --> 00:01:10.074
+No gráfico, o DT medido aparece em
+verde, e o DTS previsto, tracejado.
+
+17
+00:01:10.883 --> 00:01:14.240
+Agora, a ressalva honesta,
+na tela Sobre os modelos.
+
+18
+00:01:14.390 --> 00:01:22.789
+No FORCE 2020, com 46 poços, a física
+de Castagna erra cerca de 0,16 km/s.
+
+19
+00:01:22.939 --> 00:01:27.935
+O LightGBM completo, com dez
+variáveis, erra cerca de 0,11.
+
+20
+00:01:28.085 --> 00:01:33.127
+A física com resíduo fica no mesmo
+patamar, 0,11: não há diferença
+
+21
+00:01:33.127 --> 00:01:36.024
+detectável, com p de cerca de 0,7.
+
+22
+00:01:37.050 --> 00:01:42.267
+E o modelo embarcado, que a tela de
+previsão usa, tem só cinco curvas e erra
+
+23
+00:01:42.267 --> 00:01:44.969
+0,12: o LightGBM completo é melhor.
+
+24
+00:01:45.119 --> 00:01:48.980
+O embarcado vence em
+apenas 15 dos 46 poços.
+
+25
+00:01:49.130 --> 00:01:53.576
+Ou seja: o modelo embarcado não supera
+o LightGBM completo, e a física de
+
+26
+00:01:53.576 --> 00:01:55.703
+apoio não trouxe ganho medido.
+
+27
+00:01:56.717 --> 00:01:58.687
+Para levar deste tutorial:
+
+28
+00:01:58.837 --> 00:02:01.927
+o escopo é o Mar do Norte, do FORCE 2020;
+
+29
+00:02:02.077 --> 00:02:04.649
+o erro mostrado não é o erro do poço;
+
+30
+00:02:04.799 --> 00:02:08.426
+o modelo embarcado não
+supera o LightGBM completo;
+
+31
+00:02:08.576 --> 00:02:13.200
+e o DTS previsto não substitui
+um perfil sônico dipolar medido.

@@ -1,0 +1,21 @@
+<h2>6. Conferir o poço (tela Poço)</h2>
+<p class="lead">Antes de calcular qualquer coisa, olhe o resumo, os avisos de qualidade e a tabela de curvas.</p>
+{{FIG:poco-resumo|Tela Poço com o aviso de dados ilustrativos, quatro cartões de resumo (nome, amostras, profundidade, curvas) e a seção de avisos de qualidade|Tela Poço, parte de cima. (1) aviso de dados ilustrativos; (2) resumo; (3) avisos de qualidade.}}
+<h3>6.1 Resumo</h3>
+<p>Quatro cartões: nome do poço (do cabeçalho do LAS ou do nome do arquivo), número de amostras, intervalo de profundidade na unidade do arquivo e número de curvas.</p>
+<h3>6.2 Avisos de qualidade (QC)</h3>
+<p>O QC só avisa; ele não corrige nem descarta dados. Ele checa:</p>
+<ul>
+<li>profundidades repetidas e saltos de profundidade maiores que 5 vezes o passo mediano;</li>
+<li>curvas essenciais (GR, RHOB, NPHI, RT, DT) ausentes, sem nenhum valor ou com mais da metade de nulos;</li>
+<li>valores fora de uma faixa plausível: GR de 0 a 400 gAPI, RHOB de 1,0 a 3,2 g/cm³, NPHI de −0,15 a 1,0 v/v, DT de 30 a 250 µs/ft, RT de 0,01 a 100 000 ohm·m. O aviso só dispara se mais de 2 % dos valores caírem fora.</li>
+</ul>
+<p>As faixas são triagem de plausibilidade, não normas. Um aviso não quer dizer que o dado está errado, e a falta de aviso não garante que está certo.</p>
+{{FIG:poco-qc-aviso|Resumo e aviso amarelo de qualidade informando que a curva NPHI tem todos os valores fora da faixa plausível e pedindo para conferir a unidade|Exemplo de aviso: um LAS de exemplo com NPHI em porcentagem. (1) nome do poço; (2) o aviso pede para conferir a unidade.}}
+<p>O exemplo da figura é um arquivo de teste com NPHI em porcentagem (valores de 12 a 35, em vez de 0,12 a 0,35). O QC avisa; na interpretação, o programa converte para v/v e registra a conversão (capítulo 5.4).</p>
+<h3>6.3 Tabela de curvas</h3>
+{{FIG:poco-curvas|Tabela de curvas do poço com mnemônico, nome padronizado, unidade, quantidade de valores válidos, porcentagem válida, mínimo e máximo|Tabela de curvas. (1) cabeçalho; (2) uma linha de curva.}}
+<p>Uma linha por curva: o nome no arquivo, o nome padronizado, a unidade, quantos valores são válidos, a porcentagem válida e o mínimo e o máximo. Compare mínimo e máximo com o que você espera do seu poço: unidade trocada e curva com valor de erro (por exemplo 9999) aparecem aqui primeiro.</p>
+<h3>6.4 Perfil</h3>
+{{FIG:poco-perfil|Quatro trilhas de perfil de poço: raios gama, resistividade em escala logarítmica, densidade com neutrão e sônico, com a profundidade à esquerda|Perfil do poço de demonstração: GR, RT (escala logarítmica), RHOB com NPHI e DT.}}
+<p>O gráfico é desenhado no servidor com as curvas medidas que o poço tem: GR, RT em escala logarítmica, RHOB e NPHI (o amarelo entre as duas marca o cruzamento, indício de baixa densidade ou de gás) e DT. A escala é ampliada automaticamente se os dados saírem da faixa padrão, para não esconder valores. Poços muito longos são decimados só no desenho; os dados e as exportações não são decimados.</p>

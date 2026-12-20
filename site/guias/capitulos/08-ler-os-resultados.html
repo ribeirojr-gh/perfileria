@@ -1,0 +1,26 @@
+<h2>8. Ler os resultados e as trilhas</h2>
+<p class="lead">O resumo, os avisos do cálculo, as trilhas e a lista de parâmetros usados.</p>
+<h3>8.1 Resumo</h3>
+{{FIG:interp-resumo|Seis cartões de resumo: net pay, reservatório, espessura bruta, porosidade efetiva média, Sw média e Vsh médio, com as espessuras em metros|Resumo da interpretação (valores ilustrativos do poço de demonstração com Rw = 0,03). (1) net pay; (2) reservatório; (3) espessura bruta; (4) Sw média.}}
+<table>
+<thead><tr><th>Cartão</th><th>O que é</th></tr></thead>
+<tbody>
+<tr><td>Net pay</td><td>Soma das espessuras onde Vsh, PHIE e Sw estão dentro dos três cortes (m)</td></tr>
+<tr><td>Reservatório</td><td>Espessura que passa só nos cortes de Vsh e PHIE (m)</td></tr>
+<tr><td>Espessura bruta</td><td>Profundidade final menos a inicial (m)</td></tr>
+<tr><td>PHIE, Sw e Vsh médios</td><td>Médias calculadas <b>só sobre o net pay</b>. Sem net pay nos cortes escolhidos, ficam em branco (—)</td></tr>
+</tbody></table>
+<p>As espessuras vêm sempre em metros, mesmo que o poço esteja em pés.</p>
+<h3>8.2 Avisos do cálculo</h3>
+{{FIG:interp-aviso-rw|Faixa amarela de avisos do cálculo informando que Sw passou de 1 em 35 por cento das amostras de reservatório e pedindo para conferir Rw, m e a unidade de RT|Aviso de Sw acima de 1. (1) a lista de avisos do cálculo (poço de demonstração com Rw = 0,06).}}
+<p>Os avisos mais comuns: "Rw não informado"; conversão de unidade (NPHI, RHOB, DT); "Sw &gt; 1 em X % das amostras de reservatório (limitada a 1): confira Rw, m e a unidade de RT"; "Sem folhelho identificável". O aviso de Sw acima de 1 só aparece se mais de 5 % das amostras de reservatório passarem de 1. Um Sw que ultrapassa 1 em muitas amostras de reservatório costuma indicar Rw alto demais, m baixo demais ou RT em unidade errada.</p>
+<h3>8.3 Quanto o Rw pesa</h3>
+<p>Mesmo poço de demonstração, mesmos métodos (Larionov antigas, Archie), mudando só o Rw. Os números saem do próprio programa, medidos na hora em que as capturas foram feitas:</p>
+{{V_RW_TABELA}}
+<p>O net pay vai de 74,5 m a 49,5 m e o aviso aparece quando o Rw sobe. Esta tabela mostra o quanto o resultado depende do Rw, e por que o aviso existe: num poço real você não tem uma resposta certa para comparar, então um Rw mal escolhido passa despercebido. Use o Rw de análise de água, de potencial espontâneo ou de gráfico de Pickett.</p>
+<h3>8.4 Trilhas</h3>
+{{FIG:interp-trilhas|Cinco trilhas: raios gama com Vsh em amarelo, resistividade, densidade com neutrão, sônico, e saturação de água com porosidade efetiva e net pay em amarelo; acima, os campos de profundidade inicial e final|Trilhas da interpretação. (1) profundidade inicial (e a final, ao lado); (2) Atualizar gráfico.}}
+<p>Depois do cálculo aparece uma quinta trilha: Sw em verde, PHIE pontilhada e o net pay como faixa amarela; na primeira trilha o Vsh entra em amarelo sobre o GR. Para ampliar um trecho, preencha <b>Profundidade inicial</b> e <b>Profundidade final</b> e clique em <b>Atualizar gráfico</b>; <b>Poço inteiro</b> volta à visão completa.</p>
+<h3>8.5 Parâmetros usados no cálculo</h3>
+{{FIG:interp-parametros|Tabela com cada parâmetro usado no cálculo, seu valor e a origem: informado ou padrão, ou estimado no poço|Parâmetros usados no cálculo, com a origem de cada valor.}}
+<p>A lista traz cada parâmetro, o valor e a origem: "informado ou padrão" ou "estimado no poço". Guarde-a junto do resultado: é o registro do que foi calculado. Os mesmos parâmetros valem para os arquivos "com interpretação" da tela Exportar.</p>

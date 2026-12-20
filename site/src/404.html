@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+{{> head}}
+  </head>
+  <body>
+{{> header}}
+    <main id="main">
+      <section class="hero hero-short" aria-labelledby="nf-title">
+        <div class="hero-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="container hero-inner">
+          <p class="pill">{{ICON_GLOBE}}<span>Erro 404</span></p>
+          <h1 id="nf-title">Esta página <span class="accent">não existe.</span></h1>
+          <p class="hero-lead">O link pode ser antigo, ou a página pode ter mudado de lugar.</p>
+          <div class="actions actions-center">
+            <a class="btn btn-primary btn-arrow" href="{{ROOT}}">Início do PerfilerIA</a>
+            <a class="btn btn-outline" href="{{ROOT}}guia/">{{ICON_BOOK}}Guia do usuário</a>
+          </div>
+        </div>
+      </section>
+    </main>
+{{> footer}}
+  </body>
+</html>

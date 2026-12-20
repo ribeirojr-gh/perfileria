@@ -1,0 +1,19 @@
+<h2>11. Exportar o resultado</h2>
+<p class="lead">Quatro arquivos: CSV ou LAS, com ou sem a interpretação.</p>
+{{FIG:exportar|Tela Exportar com a nota sobre o que entra nos arquivos e quatro cartões de download: CSV só curvas, CSV com interpretação, LAS só curvas e LAS com interpretação|Tela Exportar. (1) o que entra nos arquivos; (2) baixar CSV só com as curvas; (3) baixar LAS com a interpretação.}}
+<h3>11.1 Os quatro arquivos</h3>
+<table>
+<thead><tr><th>Arquivo</th><th>Conteúdo</th></tr></thead>
+<tbody>
+<tr><td>CSV, só as curvas</td><td>Profundidade e uma coluna por curva; valores nulos ficam em branco; 6 dígitos significativos</td></tr>
+<tr><td>CSV, com interpretação</td><td>As curvas mais VSH, PHIE, SW e NET (1 = net pay, 0 = não, vazio = indeterminado)</td></tr>
+<tr><td>LAS 2.0, só as curvas</td><td>LAS com as curvas; nulos como −999,25</td></tr>
+<tr><td>LAS 2.0, com interpretação</td><td>As curvas mais VSH, PHIE, SW e NET</td></tr>
+</tbody></table>
+<p>Se você já rodou a previsão de DTS para o poço, a curva <code>DTS_PRED</code> (µs/ft) acompanha os quatro arquivos.</p>
+<h3>11.2 Interpretação "padrão" ou a sua</h3>
+<p>Os arquivos "com interpretação" usam o <b>último cálculo da tela Interpretação</b>. Se você ainda não calculou, a tela Exportar avisa e o arquivo sai com os parâmetros padrão, inclusive o Rw ilustrativo de 0,05 ohm·m. Calcule antes, com o seu Rw, se quiser o resultado que vai usar.</p>
+<h3>11.3 Poço de demonstração</h3>
+<p>Os arquivos de um poço de demonstração têm o nome terminado em <code>_ILUSTRATIVO</code> e uma coluna <code>DADOS_ILUSTRATIVOS</code>; no LAS, o cabeçalho diz "DADOS ILUSTRATIVOS". Assim um arquivo de demonstração nunca passa por dado real.</p>
+<h3>11.4 O que não vai no arquivo</h3>
+<p>Os parâmetros usados no cálculo não são gravados no arquivo exportado: copie a tabela "Parâmetros usados no cálculo" da tela Interpretação junto com o resultado. O arquivo também não traz o aviso de qualidade nem o escopo do modelo de DTS.</p>

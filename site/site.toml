@@ -1,0 +1,28 @@
+# Configuração do site do PerfilerIA (lida por scripts/build_site.py).
+# Todo campo sem dado real aparece no site como o selo amarelo XXX; nada é inventado para preenchê-lo.
+
+[site]
+# XXX: ainda não há domínio nem endereço de publicação. ".example" é um domínio reservado (RFC 2606) que não
+# resolve; troque aqui ao definir a publicação (ou use as variáveis SITE_ORIGIN e SITE_BASE_PATH na montagem).
+origin = "https://perfileria.example"
+base_path = ""
+
+[produto]
+name = "PerfilerIA"
+# versão que o site descreve: 1.0.1 = 1.0 com o nome PerfilerIA (ADR 0005); o roteiro 1.0, 1.1 e 1.2 está no ADR 0002
+version = "1.0.1"
+# quem responde pelo produto (informado pelo responsável); vazio, o rodapé mostra o selo XXX
+owner = "Luiz Antonio Ribeiro Junior (LCCMat, UnB)"
+# canal de contato (um formulário ou um link mailto:); vazio, a seção Contato mostra o selo XXX
+contact_url = "mailto:ribeirojr@unb.br"
+# telefone e e-mail do laboratório, informados pelo responsável em 20/12/2026 (publicação a pedido dele)
+contact_phone = "(61) 3107-7700"
+contact_lab_email = "lccmat@unb.br"
+
+[dados]
+# Atribuição do conjunto público usado nos experimentos reais (FORCE 2020, Mar do Norte norueguês).
+# XXX a conferir: o projeto cita "CC BY 4.0 / NLOD 2.0" (docs/COMO_RODAR.md) e docs/DADOS.md diz NLOD 2.0; confirme a
+# licença no registro do Zenodo antes de publicar e ajuste aqui.
+force_licenca = "CC BY 4.0"
+force_licenca_url = "https://creativecommons.org/licenses/by/4.0/deed.pt-br"
+force_url = "https://zenodo.org/records/4351156"

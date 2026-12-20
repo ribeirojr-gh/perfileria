@@ -1,0 +1,25 @@
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+    <!-- Cabeçalho fixo: marca à esquerda, links e botão cheio à direita. No celular os links descem para uma segunda
+         linha, sempre visíveis (nenhum menu escondido que dependa de JS). O link da página atual leva aria-current. -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="{{ROOT}}" aria-label="Início do PerfilerIA">
+          <img src="{{AROOT}}assets/apple-touch-icon.png" width="180" height="180" alt="" />
+          <span>PerfilerIA</span>
+        </a>
+        <nav class="nav" aria-label="Seções">
+          <a class="nav-wide" href="{{ROOT}}#funcoes">Funções</a>
+          <a href="{{ROOT}}como-funciona/"{{NAV_COMO}}>Como funciona</a>
+          <a href="{{ROOT}}resultados/"{{NAV_RESULTADOS}}>Resultados</a>
+          <a href="{{ROOT}}guias/"{{NAV_GUIAS}}>Guias e vídeos</a>
+          <a href="{{ROOT}}guia/"{{NAV_GUIA}}>Guia online</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-primary header-cta" href="{{CTA_HREF}}">{{CTA_LABEL}}</a>
+          <button class="icon-button" type="button" data-theme-toggle aria-label="Tema escuro" aria-pressed="true">
+            <span class="icon-sun">{{ICON_SUN}}</span><span class="icon-moon">{{ICON_MOON}}</span>
+          </button>
+        </div>
+      </div>
+    </header>

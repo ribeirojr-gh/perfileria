@@ -1,0 +1,25 @@
+<h2>10. Sobre os modelos (a ficha)</h2>
+<p class="lead">A tela que diz o que foi medido, em quais poços e onde o modelo de DTS não deve ser usado.</p>
+{{FIG:modelos-ficha|Tela Sobre os modelos com o escopo do modelo, a origem dos dados, a caixa de ressalva e a lista de comparações entre modelos|Tela Sobre os modelos, parte de cima. (1) escopo: onde o modelo vale; (2) dados de treino e licença; (3) ressalva e leitura dos números.}}
+<h3>10.1 Escopo e dados</h3>
+<p>O primeiro bloco repete o escopo (arenitos e folhelhos do tipo Mar do Norte) e a origem dos dados: FORCE 2020, 46 poços e 296 813 amostras, com a licença do conjunto (CC BY 4.0) e o link para o registro no Zenodo. Os números desta tela vêm dos arquivos de resultado do projeto, não de texto escrito à mão.</p>
+<h3>10.2 O que os números mostram</h3>
+<p>A caixa de ressalva e a lista logo abaixo comparam, em cada poço, quatro receitas de DTS testadas deixando um poço inteiro de fora (cada poço é previsto por um modelo que não o viu):</p>
+<table>
+<thead><tr><th>Receita</th><th>O que é</th></tr></thead>
+<tbody>
+<tr><td>A0 Castagna</td><td>Só a relação física entre velocidade P e S (Castagna e colegas, 1985)</td></tr>
+<tr><td>A1 Ridge</td><td>Regressão linear regularizada</td></tr>
+<tr><td>A2 LightGBM</td><td>IA pura, com 10 variáveis</td></tr>
+<tr><td>A3 física + resíduo</td><td>Castagna mais uma correção de IA</td></tr>
+</tbody></table>
+{{FIG:modelos-exp02|Tabela de erro mediano por modelo (A0 a A3) e tabela de comparações pareadas por poço com diferença mediana, poços em que o segundo vence e p de Wilcoxon|Resultados do experimento no FORCE 2020. (1) erro mediano por modelo; (2) comparações pareadas por poço.}}
+{{R_TABELA_EXP02}}
+<p>A comparação é <b>pareada por poço</b>: para cada poço, qual modelo errou menos, e um teste de Wilcoxon sobre essas diferenças. Dois pontos pedem leitura cuidadosa:</p>
+<ul>
+<li>A2 e A3 vencem a física pura (A0) em quase todos os poços ({{R_A2_A0_VENCE}} e {{R_A3_A0_VENCE}}).</li>
+<li><b>A3 e A2 não diferem de forma detectável</b>: A3 vence em {{R_A3_A2_VENCE}} poços (p = {{R_A3_A2_P}}). Isto é, a física de apoio não melhorou o erro mediano neste problema. A ficha mostra isso de propósito.</li>
+</ul>
+<h3>10.3 O modelo embarcado</h3>
+{{FIG:modelos-embarcado|Cartões com nome, variáveis, alvo, saída, erro mediano e hash do modelo embarcado, e tabela do embarcado contra A0 e A2|Modelo embarcado. (1) a ficha: nome, variáveis, alvo, erro, versão do LightGBM, data de treino e hash; (2) comparação com A0 e A2.}}
+<p>A ficha lista as cinco variáveis do modelo, o alvo, o erro mediano entre poços ({{R_EMB_RMSE}} km/s), a versão do LightGBM, a data do treino e o hash do arquivo. Como o experimento usa 10 variáveis e o modelo embarcado usa 5, a tela os compara à parte: o embarcado vence A0 em {{R_EMB_A0_VENCE}} poços e <b>erra mais que o A2 completo</b>.</p>

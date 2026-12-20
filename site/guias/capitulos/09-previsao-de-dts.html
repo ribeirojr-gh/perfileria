@@ -1,0 +1,24 @@
+<h2>9. Prever a onda S (tela Previsão de DTS)</h2>
+<p class="lead">Estima o tempo de trânsito da onda S quando o poço não tem sônico dipolar.</p>
+{{FIG:dts-tela|Tela Previsão de DTS com o aviso de dados ilustrativos, o texto do escopo do modelo e o botão Prever DTS|Tela Previsão de DTS. (1) escopo do modelo; (2) botão Prever DTS.}}
+<h3>9.1 O que o modelo é</h3>
+<p>O modelo embarcado é um LightGBM treinado com poços públicos do conjunto FORCE 2020 (Mar do Norte norueguês, 46 poços com DTS). Ele recebe cinco curvas, GR, RHOB, NPHI, DT e o logaritmo de RT, e prevê a velocidade da onda S. A tela devolve o DTS em µs/ft (304,8 dividido pela velocidade em km/s). O arquivo do modelo tem o hash conferido a cada uso contra a ficha; se não conferir, o modelo não é usado.</p>
+<h3>9.2 Como usar</h3>
+<ol>
+<li>Tenha um poço ativo com DT, GR, RHOB, NPHI e RT. Faltando alguma, a tela mostra quais faltam.</li>
+<li>Leia o escopo (1) e clique em <b>Prever DTS</b> (2).</li>
+<li>Leia o resultado, o erro típico e os avisos. A previsão entra no gráfico e nos arquivos exportados como <code>DTS_PRED</code>.</li>
+</ol>
+<h3>9.3 Como ler o resultado</h3>
+{{FIG:dts-resultado|Cartões com amostras previstas, mediana do DTS previsto e erro típico do modelo, e a lista de avisos da previsão|Resultado da previsão. (1) mediana do DTS previsto; (2) erro típico do modelo; (3) avisos da previsão.}}
+<p>A mediana do DTS previsto no exemplo é {{V_DTS_MEDIANA}}. O <b>erro típico do modelo</b>, {{V_DTS_RMSE}}, é a <b>mediana entre poços</b> do erro medido quando o modelo previa um poço que não viu no treino. <b>Ele não é o erro neste poço</b>: aqui não há DTS medido para comparar, e o erro real pode ser maior ou menor. Se o seu poço <b>tiver</b> uma curva DTS medida, a tela mostra também o erro (RMSE e MAE) entre o previsto e o medido <b>neste poço</b>, e o gráfico traz a curva medida em preto. Se o nome do poço for o de um poço do treino, a tela avisa que a previsão é <i>in-sample</i> e não serve para validar o modelo.</p>
+<h3>9.4 A ressalva honesta sobre o modelo</h3>
+<div class="aviso"><strong>O que os números permitem dizer, e o que não.</strong>
+<ul>
+<li>Nos {{R_N_POCOS}} poços do FORCE 2020, o modelo embarcado (5 curvas) tem RMSE mediano de {{R_EMB_RMSE}} km/s e vence a relação física de Castagna (RMSE mediano {{R_A0_RMSE}} km/s) em {{R_EMB_A0_VENCE}} poços.</li>
+<li>Ele <b>perde</b> para o LightGBM completo do experimento (10 variáveis, RMSE {{R_A2_RMSE}} km/s): o completo usa curvas a mais (PEF, RMED, caliper, profundidade vertical e grupo estratigráfico) que o LAS comum nem sempre tem. A diferença mediana é de {{R_EMB_A2_DIFF}} km/s, e o embarcado só vence o completo em {{R_EMB_A2_VENCE}} poços. Troca-se um pouco de erro por poder rodar com cinco curvas.</li>
+<li>A física de Castagna com correção de IA (A3, {{R_A3_RMSE}} km/s) <b>não foi melhor</b> que o LightGBM puro (A2): ganhou em {{R_A3_A2_VENCE}} poços, sem diferença detectável. O modelo embarcado é o LightGBM puro com cinco curvas, sem a base de Castagna.</li>
+<li>Tudo foi medido em poços do Mar do Norte. Nada foi validado em carbonatos, rochas ígneas ou fora dessa região. Entradas fora da faixa vista no treino são extrapolação: a tela avisa quando mais de 10 % das amostras caem fora.</li>
+</ul></div>
+<p>Use o DTS previsto como estimativa de apoio (por exemplo, para um modelo de rocha preliminar), não como substituto de um perfil sônico dipolar medido. Se a tela mostrar o aviso de extrapolação ou se o seu poço for de outra bacia, trate o número com mais cautela ainda.</p>
+{{FIG:dts-grafico|Quatro trilhas com o sônico compressional medido em verde e o DTS previsto tracejado na última trilha|Sônico medido (DT, verde) e DTS previsto (tracejado), no poço de demonstração.}}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+{{> head}}
+  </head>
+  <body>
+{{> header}}
+    <!-- Capítulo do guia do usuário. O texto vem de site/guias/capitulos/ (a mesma fonte do PDF), montado por
+         scripts/guia_online.py; nada deste texto é escrito aqui. -->
+    <main id="main">
+      <section class="page-head" aria-labelledby="hero-title">
+        <div class="container">
+          <p class="pill">{{ICON_BOOK}}<span>Guia do usuário · capítulo {{CHAP_N}} · <a href="../">todos os capítulos</a></span></p>
+          <h1 id="hero-title">{{CHAP_TITLE}}</h1>
+          <p class="page-lead">{{CHAP_LEAD}}</p>
+        </div>
+      </section>
+      <section class="section-tight">
+        <div class="container guia">
+{{CHAP_NAV}}
+          <article>
+{{CHAP_BODY}}
+          </article>
+          <hr class="guia-sep" />
+{{CHAP_NAV}}
+          <p class="fonte">Dados ilustrativos: os poços das capturas são sintéticos. Guia em PDF e vídeos em <a href="../../guias/">Guias e vídeos</a>.</p>
+        </div>
+      </section>
+    </main>
+{{> footer}}
+  </body>
+</html>

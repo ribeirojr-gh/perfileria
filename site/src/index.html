@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+{{> head}}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "{{SITE_URL}}#site",
+            "url": "{{SITE_URL}}",
+            "name": "PerfilerIA",
+            "inLanguage": "pt-BR"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "{{SITE_URL}}#app",
+            "name": "PerfilerIA",
+            "applicationCategory": "ScientificApplication",
+            "operatingSystem": "Web (executa no computador do usuário)",
+            "url": "{{SITE_URL}}",
+            "inLanguage": "pt-BR",
+            "softwareVersion": "{{VERSION}}",
+            "description": "Interpretação de perfis de poço (volume de argila, porosidade, saturação de água, net pay) com equações petrofísicas e previsão de DTS com um modelo de IA, com o escopo de validação de cada resultado.",
+            "softwareHelp": {"@type": "CreativeWork", "name": "Guia do usuário do PerfilerIA", "url": "{{SITE_URL}}guia/"}
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "{{SITE_URL}}#perguntas",
+            "mainEntity": {{FAQ_JSONLD}}
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+{{> header}}
+
+    <main id="main">
+      <!-- (1) Hero: tela inteira, centralizado; a tela real do programa abaixo dos três números (todos lidos de results/). -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="container hero-inner">
+          <p class="pill">{{ICON_SHIELD}}<span>Versão {{VERSION}} · roda no seu computador</span></p>
+          <h1 id="hero-title">Perfis de poço, <span class="accent">com o escopo à vista.</span></h1>
+          <p class="hero-lead">O PerfilerIA lê o arquivo LAS, confere as curvas e calcula volume de argila, porosidade, saturação de água e net pay por equações clássicas. Quando falta o sônico de cisalhamento, um modelo de IA estima o DTS. Cada número diz em que dados foi validado.</p>
+          <div class="actions actions-center">
+            <a class="btn btn-primary btn-arrow" href="{{CTA_HREF}}">{{CTA_LABEL}}</a>
+            <a class="btn btn-outline" href="{{ROOT}}guia/">{{ICON_BOOK}}Ver guia do usuário</a>
+          </div>
+          <ul class="hero-stats">
+            <li><p class="stat">{{ICON_DATABASE}}<strong>{{R_N_POCOS}}</strong></p><p>poços reais do Mar do Norte na validação, um de fora por vez</p></li>
+            <li><p class="stat">{{ICON_GAUGE}}<strong>{{R_EMB_RMSE}} km/s</strong></p><p>erro mediano (RMSE) do modelo de DTS que vem no programa</p></li>
+            <li><p class="stat">{{ICON_CHECK_CIRCLE}}<strong>{{R_EMB_A0_VENCE}}</strong></p><p>poços em que ele erra menos que a relação de Castagna</p></li>
+          </ul>
+          <div class="hero-visual">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Interpretação</span></div>
+              <a class="shot hero-shot" href="{{AROOT}}assets/telas/interpretacao.webp" data-full="{{AROOT}}assets/telas/interpretacao.webp"
+                 data-caption="Trilhas da tela Interpretação com o poço de demonstração (dados ILUSTRATIVOS)." data-gallery="inicio">
+                <img src="{{AROOT}}assets/telas/interpretacao.webp" fetchpriority="high" decoding="async"
+                     alt="Trilhas da tela Interpretação: raios gama com o volume de argila em amarelo, resistividade, densidade com neutrão, sônico, e saturação de água com a faixa de net pay em amarelo." />
+              </a>
+            </div>
+            <p class="zoom-hint">Roda no navegador, no seu computador. Clique na imagem para ampliar (poço sintético, dados ILUSTRATIVOS).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- (2) Funções: grade 3×2 de cartões com ícone, título, descrição e lista. -->
+      <section id="funcoes" class="section section-alt" aria-labelledby="funcoes-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="funcoes-title">Do arquivo LAS à exportação, <span class="accent">tela por tela.</span></h2>
+            <p>Quem interpreta perfis escolhe métodos, Rw e cortes. O programa calcula, mostra as trilhas e diz o que usou.</p>
+          </div>
+          <div class="grid-3">
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_FILE_CHECK}}</div>
+              <h3>Ler e conferir o LAS</h3>
+              <p>Lê LAS 1.2 e 2.0 e avisa do que encontrar de errado antes de qualquer cálculo.</p>
+              <ul class="dots">
+                <li>Até 50 MB, 500 000 linhas e 200 curvas</li>
+                <li>Valor nulo (−999,25) vira vazio; nomes como DTC, DTCO e AC viram DT</li>
+                <li>Avisos de profundidade repetida, salto, curva ausente e valor fora de faixa</li>
+              </ul>
+            </article>
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_LAYERS}}</div>
+              <h3>Volume de argila e porosidade</h3>
+              <p>Os métodos clássicos, lado a lado, com o parâmetro de cada um à vista.</p>
+              <ul class="dots">
+                <li>Vsh: linear, Larionov (terciárias e antigas), Clavier e Stieber</li>
+                <li>Porosidade efetiva por densidade e neutrão</li>
+                <li>Média própria nas zonas de gás</li>
+              </ul>
+            </article>
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_FLASK}}</div>
+              <h3>Saturação de água e net pay</h3>
+              <p>Archie, Simandoux e Indonésia, com os cortes que você ajusta.</p>
+              <ul class="dots">
+                <li>Cortes de Vsh, porosidade e Sw à sua escolha</li>
+                <li>Sem Rw, usa um valor ilustrativo e avisa</li>
+                <li>Trilhas e lista de parâmetros usados na tela</li>
+              </ul>
+            </article>
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_SPARKLES}}</div>
+              <h3>Previsão de DTS</h3>
+              <p>Um modelo LightGBM, embarcado no programa, estima o DTS quando o perfil não o tem.</p>
+              <ul class="dots">
+                <li>Entradas: DT, GR, RHOB, NPHI e RT</li>
+                <li>Avaliado em {{R_N_POCOS}} poços do Mar do Norte</li>
+                <li>Ficha do modelo e aviso de extrapolação dentro do programa</li>
+              </ul>
+            </article>
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_DOWNLOAD}}</div>
+              <h3>Exportar</h3>
+              <p>As curvas calculadas saem em CSV ou LAS 2.0.</p>
+              <ul class="dots">
+                <li>Só as curvas, ou com a interpretação</li>
+                <li>Com a previsão de DTS, quando existe</li>
+                <li>Poço de demonstração leva a marca de dado ilustrativo</li>
+              </ul>
+            </article>
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_LOCK}}</div>
+              <h3>Fica no seu computador</h3>
+              <p>O arquivo de poço não sai da sua máquina.</p>
+              <ul class="dots">
+                <li>O servidor escuta só em 127.0.0.1</li>
+                <li>Poços ficam na memória, sem banco de dados</li>
+                <li>Sem conta, cookie ou recurso de terceiros</li>
+              </ul>
+            </article>
+          </div>
+          <p class="notice section-note"><strong>Fora das telas.</strong> O núcleo de pesquisa também tem Thomas–Stieber, inversão de resistividade horizontal e vertical (Rh, Rv), modelos híbridos de física mais IA para Sw e o intervalo P10–P90 por método conformal. Foram testados em poços sintéticos e <b>não têm tela</b> na versão {{VERSION}}. Os resultados estão em <a href="{{ROOT}}resultados/">Resultados e limites</a>.</p>
+        </div>
+      </section>
+
+      <!-- (3) A interface: capturas reais da interface, com poços sintéticos de demonstração -->
+      <section id="telas" class="section" aria-labelledby="telas-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">A interface</p>
+            <h2 id="telas-title">Seis telas, <span class="accent">do arquivo à exportação.</span></h2>
+            <p>Início, Poço, Interpretação, DTS, Modelos e Exportar. Aqui, quatro delas, com poços sintéticos de demonstração.</p>
+          </div>
+          <div class="grid-2">
+            <figure class="card shot-card">
+              <div class="window">
+                <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Poço</span></div>
+                <a class="shot" href="{{AROOT}}assets/telas/poco.webp" data-full="{{AROOT}}assets/telas/poco.webp"
+                   data-caption="Tela Poço: resumo, avisos de qualidade, curvas e perfil (poço ILUSTRATIVO)." data-gallery="telas">
+                  <img src="{{AROOT}}assets/telas/poco.webp" loading="lazy" decoding="async"
+                       alt="Tela Poço: resumo com nome, número de amostras, intervalo de profundidade e curvas, mais os avisos de qualidade do arquivo." />
+                </a>
+              </div>
+              <figcaption><b>Poço.</b> Resumo, avisos de qualidade, tabela de curvas e perfil.</figcaption>
+            </figure>
+            <figure class="card shot-card">
+              <div class="window">
+                <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Previsão de DTS</span></div>
+                <a class="shot" href="{{AROOT}}assets/telas/dts.webp" data-full="{{AROOT}}assets/telas/dts.webp"
+                   data-caption="Tela Previsão de DTS: escopo do modelo e resultado (poço ILUSTRATIVO)." data-gallery="telas">
+                  <img src="{{AROOT}}assets/telas/dts.webp" loading="lazy" decoding="async"
+                       alt="Tela Previsão de DTS: escopo do modelo, botão Prever DTS e o resultado com a mediana e o erro típico do modelo." />
+                </a>
+              </div>
+              <figcaption><b>Previsão de DTS.</b> Resultado, erro típico do modelo e avisos de extrapolação.</figcaption>
+            </figure>
+            <figure class="card shot-card">
+              <div class="window">
+                <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Sobre os modelos</span></div>
+                <a class="shot" href="{{AROOT}}assets/telas/modelos.webp" data-full="{{AROOT}}assets/telas/modelos.webp"
+                   data-caption="Tela Sobre os modelos: a ficha do modelo de DTS, com os números lidos dos arquivos de resultado." data-gallery="telas">
+                  <img src="{{AROOT}}assets/telas/modelos.webp" loading="lazy" decoding="async"
+                       alt="Tela Sobre os modelos: ficha do modelo de DTS, escopo, origem dos dados e comparação entre as receitas A0 a A3." />
+                </a>
+              </div>
+              <figcaption><b>Sobre os modelos.</b> A ficha, com os números lidos dos arquivos de resultado.</figcaption>
+            </figure>
+            <figure class="card shot-card">
+              <div class="window">
+                <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Exportar</span></div>
+                <a class="shot" href="{{AROOT}}assets/telas/exportar.webp" data-full="{{AROOT}}assets/telas/exportar.webp"
+                   data-caption="Tela Exportar: CSV e LAS, com e sem interpretação." data-gallery="telas">
+                  <img src="{{AROOT}}assets/telas/exportar.webp" loading="lazy" decoding="async"
+                       alt="Tela Exportar com quatro botões de download: CSV e LAS, com e sem interpretação." />
+                </a>
+              </div>
+              <figcaption><b>Exportar.</b> CSV e LAS 2.0, com ou sem interpretação.</figcaption>
+            </figure>
+          </div>
+          <p class="fonte section-note">As capturas usam poços sintéticos de demonstração. A tela Início e o uso em celular estão no <a href="{{ROOT}}guia/a-interface/">guia do usuário</a>.</p>
+        </div>
+      </section>
+
+      <!-- (4) Como funciona em três passos e como instalar -->
+      <section id="como-funciona" class="section section-alt" aria-labelledby="cf-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Como funciona</p>
+            <h2 id="cf-title">Três passos, <span class="accent">do arquivo ao resultado.</span></h2>
+            <p>Interpretar e prever o DTS são independentes: os dois partem do mesmo poço conferido.</p>
+          </div>
+          <div class="path-box cta-box">
+            <ol class="path-steps">
+              <li>
+                <span class="step-num" aria-hidden="true">1</span>
+                <h3>Carregue e confira</h3>
+                <p>Um arquivo LAS ou um dos três poços de demonstração, rotulados como dados ilustrativos. A tela Poço mostra curvas, unidades, intervalo e avisos de qualidade antes de calcular.</p>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">2</span>
+                <h3>Interprete ou preveja</h3>
+                <p>Escolha métodos, Rw e cortes e veja Vsh, porosidade, Sw e net pay nas trilhas; ou peça a previsão de DTS, com o erro típico do modelo ao lado.</p>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">3</span>
+                <h3>Exporte</h3>
+                <p>Curvas calculadas em CSV ou LAS 2.0. Anote os parâmetros usados: eles ficam na tela, não no arquivo.</p>
+              </li>
+            </ol>
+          </div>
+          <div class="actions actions-center">
+            <a class="btn btn-outline" href="{{ROOT}}como-funciona/">{{ICON_LAYERS}}Equações e validação</a>
+            <a class="btn btn-outline" href="{{ROOT}}guia/">{{ICON_BOOK}}Guia do usuário</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="instalar" class="section" aria-labelledby="inst-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Instalar e abrir</p>
+            <h2 id="inst-title">Três comandos, <span class="accent">no seu computador.</span></h2>
+            <p>A versão {{VERSION}} está pronta para uso, com instalação pelo código-fonte. Precisa de Python 3.10 ou mais novo.</p>
+          </div>
+          <div class="path-box cta-box">
+            <ol class="path-steps">
+              <li>
+                <span class="step-num" aria-hidden="true">1</span>
+                <h3>Instale</h3>
+                <p>Na pasta do projeto, com um ambiente virtual do Python ativo:</p>
+                <pre>pip install -e ".[web]"</pre>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">2</span>
+                <h3>Abra o programa</h3>
+                <p>O servidor sobe só em 127.0.0.1:</p>
+                <pre>python -m perfilpoco.api <span class="nw">--port 8300</span></pre>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">3</span>
+                <h3>Use no navegador</h3>
+                <p>Abra o endereço abaixo. Para encerrar, pressione Ctrl+C no terminal.</p>
+                <pre>http://127.0.0.1:8300/</pre>
+              </li>
+            </ol>
+          </div>
+          <p class="fonte section-note">Forma de distribuição (instalador, endereço do repositório): {{XXX_TAG}}. O modelo de DTS e a interface já vêm dentro do pacote. O pacote Python continua chamando <code>perfilpoco</code>; só o nome de exibição mudou para PerfilerIA.</p>
+        </div>
+      </section>
+
+      <!-- (5) O que a IA faz e não faz, na versão 1.0 -->
+      <section id="ia" class="section section-alt" aria-labelledby="ia-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">A parte de IA</p>
+            <h2 id="ia-title">O que a IA faz <span class="accent">e o que não faz.</span></h2>
+            <p>Na versão {{VERSION}} a IA das telas é o modelo de previsão de DTS. O resto do cálculo é física, com os parâmetros nas suas mãos.</p>
+          </div>
+          <div class="grid-2">
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_SPARKLES}}</div>
+              <h3>Faz</h3>
+              <ul class="checks">
+                <li>{{ICON_CHECK}}Estima o DTS a partir de cinco curvas (DT, GR, RHOB, NPHI e RT)</li>
+                <li>{{ICON_CHECK}}Mostra o erro típico do modelo junto do resultado</li>
+                <li>{{ICON_CHECK}}Avisa quando uma entrada sai da faixa de treino</li>
+                <li>{{ICON_CHECK}}Traz a ficha do modelo: dados, escopo e números de validação</li>
+              </ul>
+            </article>
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_SHIELD}}</div>
+              <h3>Não faz</h3>
+              <ul class="checks checks-no">
+                <li>{{ICON_X}}Não escolhe método, Rw, expoentes nem cortes</li>
+                <li>{{ICON_X}}Não identifica a litologia nem calcula permeabilidade ou reservas</li>
+                <li>{{ICON_X}}Não mostra intervalo de incerteza nas telas (P10–P90 está só no núcleo de pesquisa)</li>
+                <li>{{ICON_X}}Não substitui o petrofísico: a decisão continua com o profissional</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- (6) Resultados com a ressalva junto -->
+      <section id="resultados" class="section" aria-labelledby="res-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Resultados e limites</p>
+            <h2 id="res-title">Números reais, <span class="accent">com a ressalva junto.</span></h2>
+            <p>Previsão de DTS em {{R_N_POCOS}} poços do Mar do Norte (FORCE 2020), deixando um poço de fora a cada rodada.</p>
+          </div>
+          <div class="stack">
+{{R_TABELA_EXP02}}
+            <p>O erro mediano (RMSE) caiu de {{R_A0_RMSE}} km/s, com a relação física de Castagna, para {{R_A2_RMSE}} km/s com o LightGBM completo do experimento. O modelo que vem no programa usa só cinco curvas: erro mediano de {{R_EMB_RMSE}} km/s, melhor que Castagna em {{R_EMB_A0_VENCE}} poços, e pior que o completo.</p>
+            <div class="notice"><strong>Ressalvas.</strong>
+              <ul class="dots">
+                <li>Física mais resíduo de IA (A3, RMSE {{R_A3_RMSE}} km/s) não foi melhor que o LightGBM puro (A2): ganhou em {{R_A3_A2_VENCE}} poços (p = {{R_A3_A2_P}}), sem diferença detectável.</li>
+                <li>Nada foi validado fora do Mar do Norte, em carbonatos ou com poços do Brasil.</li>
+                <li>O intervalo P10–P90 foi testado só em poços sintéticos (cobertura média {{R_PICP_DENSO}} com rótulos densos, meta 0,80) e ainda não aparece nas telas.</li>
+                <li>O Rw padrão é ilustrativo: no poço de demonstração, trocar só o Rw muda o net pay de forma grande (<a href="{{ROOT}}guia/ler-os-resultados/">tabela no guia</a>).</li>
+              </ul>
+            </div>
+            <p class="fonte">Dados: {{FORCE_ATRIBUICAO}}</p>
+            <div class="actions">
+              <a class="btn btn-primary btn-arrow" href="{{ROOT}}resultados/">Todos os resultados e limites</a>
+              <a class="btn btn-outline" href="{{ROOT}}guia/limites-e-o-que-nao-faz/">O que o programa não faz</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- (7) Versões: 1.0.1 pronta; 1.1 e 1.2 em planejamento, sem data (ADR 0002) -->
+      <section id="versoes" class="section section-mesh" aria-labelledby="versoes-title">
+        <div class="section-glow" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Versões</p>
+            <h2 id="versoes-title">O que existe hoje, <span class="accent">e o que vem depois.</span></h2>
+            <p>O roteiro está registrado no projeto. As versões 1.1 e 1.2 não têm data nem escopo fechado.</p>
+          </div>
+          <div class="grid-3">
+            <article class="card feature-card plan-featured">
+              <span class="chip">Pronta · instalação pelo código-fonte</span>
+              <h3>Versão {{VERSION}}</h3>
+              <p>A versão 1.0 completa, com o nome PerfilerIA: backend, interface, núcleo científico, testes e toda a documentação.</p>
+              <ul class="dots">
+                <li>Dados: FORCE 2020 e poços sintéticos</li>
+                <li>Seis telas, guia, folheto, documento técnico e vídeos</li>
+                <li>O modelo de DTS não foi retreinado</li>
+              </ul>
+              <div class="actions"><a class="btn btn-primary btn-arrow" href="#instalar">Instalar e abrir</a></div>
+            </article>
+            <article class="card feature-card">
+              <span class="chip">Em planejamento · sem data</span>
+              <h3>Versão 1.1</h3>
+              <p>Só começa depois da 1.0: revisão do backend e da interface com os dados adicionais já baixados.</p>
+              <ul class="dots">
+                <li>Modelo, composição, ciência e treinamento de IA</li>
+                <li>Tudo o que a base nova permitir melhorar</li>
+                <li>Nova rodada de documentação</li>
+              </ul>
+            </article>
+            <article class="card feature-card">
+              <span class="chip">Em planejamento · sem data</span>
+              <h3>Versão 1.2</h3>
+              <p>Só começa depois da 1.1: refaz o trabalho da 1.1 com um conjunto bem maior, rodando no servidor local.</p>
+              <ul class="dots">
+                <li>Mesmo escopo da 1.1, com mais dados</li>
+                <li>Nova rodada de documentação</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="materiais" class="section section-alt" aria-labelledby="mat-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Documentação</p>
+            <h2 id="mat-title">Para ler, imprimir <span class="accent">e assistir.</span></h2>
+            <p>Tudo está neste site, sem serviço externo.</p>
+          </div>
+          <div class="grid-3">
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_BOOK}}</div>
+              <h3>Guia do usuário</h3>
+              <p>{{N_CAPITULOS}} capítulos online, com as mesmas capturas e tabelas do PDF, e rastreio de cada afirmação até o código e os testes.</p>
+              <div class="actions"><a class="btn btn-outline" href="{{ROOT}}guia/">Abrir o guia online</a></div>
+            </article>
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_DOWNLOAD}}</div>
+              <h3>PDFs</h3>
+              <p>Guia do usuário, folheto de uma página para imprimir e documento técnico, com equações e referências.</p>
+              <div class="actions"><a class="btn btn-outline" href="{{ROOT}}guias/#pdfs">Baixar os PDFs</a></div>
+            </article>
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_PLAY}}</div>
+              <h3>Vídeos</h3>
+              <p>{{N_VIDEOS}} vídeos narrados, com legendas em português e transcrição. A voz é sintética.</p>
+              <div class="actions"><a class="btn btn-outline" href="{{ROOT}}guias/#videos">Assistir aos vídeos</a></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="perguntas" class="section" aria-labelledby="faq-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="faq-title">Perguntas <span class="accent">frequentes.</span></h2>
+            <p>O que costuma aparecer antes de começar.</p>
+          </div>
+          <div class="faq">
+{{FAQ_HTML}}
+          </div>
+        </div>
+      </section>
+
+      <!-- (8) Contato: sem formulário, telefone nem e-mail inventados; o selo XXX marca o que falta definir -->
+      <section id="contato" class="section section-alt" aria-labelledby="contato-title">
+        <div class="container split">
+          <div class="split-copy">
+            <h2 id="contato-title">Dúvida, sugestão <span class="accent">ou erro encontrado?</span></h2>
+            <p class="split-lead">Para geólogos, petrofísicos, engenheiros de reservatório, estudantes e pesquisadores que usam perfis de poço.</p>
+            <ul class="facts">
+              <li>{{ICON_LOCK}}Seus arquivos ficam no seu computador.</li>
+              <li>{{ICON_GLOBE}}Este site não grava cookies nem carrega nada de terceiros.</li>
+            </ul>
+          </div>
+          <div class="card contact-card">
+            <h3>Canal de contato</h3>
+{{CONTACT_BLOCK}}
+          </div>
+        </div>
+      </section>
+    </main>
+
+{{> footer}}
+  </body>
+</html>

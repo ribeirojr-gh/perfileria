@@ -1,0 +1,65 @@
+# Monta o site do PerfilerIA (site/src + site/scripts/build_site.py) e publica no GitHub Pages.
+#
+# Em Settings > Pages, a fonte (Source) deve ser "GitHub Actions" (uma vez). O GITHUB_TOKEN deste fluxo não
+# consegue ligar isso sozinho.
+
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "results/**"
+      - "docs/pdf/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Montar e publicar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: site/requirements.txt
+
+      - name: Instalar as dependências da montagem
+        run: python -m pip install -r site/requirements.txt
+
+      - name: Configurar o Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Montar e conferir o site
+        run: python site/scripts/build_site.py
+        env:
+          SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
+          SITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - name: Enviar o artefato
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/_site
+
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4

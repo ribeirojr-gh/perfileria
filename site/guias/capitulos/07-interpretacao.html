@@ -1,0 +1,35 @@
+<h2>7. Interpretar o poço (tela Interpretação)</h2>
+<p class="lead">Escolha os métodos e os parâmetros, clique em Calcular, e o programa lista o que usou.</p>
+<p>A tela tem um formulário com quatro grupos de campos. A regra geral: <b>campo preenchido vai para o cálculo; campo em branco usa o padrão ou é estimado no próprio poço</b>, e o resultado informa o que foi usado. Números aceitam vírgula ou ponto.</p>
+{{FIG:interp-form|Formulário de interpretação com os grupos Volume de argila, Porosidade, Saturação de água e Cortes do net pay, e os botões Calcular e Restaurar padrões|Formulário da tela Interpretação. (1) método de Vsh; (2) densidade da matriz; (3) modelo de Sw; (4) Rw, em branco, com o aviso; (5) corte de Vsh; (6) Calcular.}}
+<h3>7.1 Volume de argila (Vsh)</h3>
+<p>Primeiro vem o índice de raios gama, I<sub>GR</sub> = (GR − GR<sub>limpo</sub>) / (GR<sub>folhelho</sub> − GR<sub>limpo</sub>), depois um dos cinco métodos converte I<sub>GR</sub> em Vsh.</p>
+<table>
+<thead><tr><th>Método na tela</th><th>Relação com I<sub>GR</sub></th></tr></thead>
+<tbody>
+<tr><td>Linear</td><td>Vsh = I<sub>GR</sub> (limite superior dos demais)</td></tr>
+<tr><td>Larionov (rochas terciárias)</td><td>Vsh = 0,083 (2<sup>3,7 I<sub>GR</sub></sup> − 1)</td></tr>
+<tr><td>Larionov (rochas antigas), padrão</td><td>Vsh = 0,33 (2<sup>2 I<sub>GR</sub></sup> − 1)</td></tr>
+<tr><td>Clavier</td><td>Vsh = 1,7 − √(3,38 − (I<sub>GR</sub> + 0,7)²)</td></tr>
+<tr><td>Stieber</td><td>Vsh = I<sub>GR</sub> / (3 − 2 I<sub>GR</sub>)</td></tr>
+</tbody></table>
+<p><b>GR do arenito limpo</b> e <b>GR do folhelho</b> são as linhas de base. Em branco, o programa usa os percentis 5 e 95 do GR do próprio poço. Isso só funciona se o poço tiver os dois extremos: num poço todo em arenito, o percentil 95 não é folhelho. Se preferir, digite os valores. O GR do folhelho precisa ser maior que o do arenito limpo.</p>
+<h3>7.2 Porosidade</h3>
+<p>A tela usa densidade e neutrão. A porosidade da densidade é φ<sub>D</sub> = (ρ<sub>ma</sub> − ρ<sub>b</sub>) / (ρ<sub>ma</sub> − ρ<sub>f</sub>), com ρ<sub>ma</sub> = 2,65 g/cm³ (arenito) e ρ<sub>f</sub> = 1,0 g/cm³ como padrões. A porosidade total é a média de φ<sub>D</sub> e φ<sub>N</sub> (neutrão); onde φ<sub>D</sub> − φ<sub>N</sub> passa de 0,02 (cruzamento típico de gás), vale a média quadrática, que dá mais peso ao maior dos dois valores (a densidade). Depois, a porosidade efetiva é φ<sub>e</sub> = φ<sub>t</sub> − Vsh · φ<sub>folhelho</sub>, limitada entre 0 e 0,6.</p>
+<div class="aviso"><strong>Se a matriz não for arenito.</strong> O padrão ρ<sub>ma</sub> = 2,65 é de arenito. Em calcário (cerca de 2,71) ou dolomito (cerca de 2,87), altere o campo. O programa não identifica a litologia sozinho, e nada nele foi validado em carbonatos.</div>
+<p>A porosidade do folhelho (φ<sub>folhelho</sub>) é estimada no poço: mediana da porosidade total onde I<sub>GR</sub> passa de 0,85, entre 0 e 0,4. Sem folhelho identificável, usa 0,10 e avisa. Ela aparece na lista "Parâmetros usados" (capítulo 8).</p>
+<h3>7.3 Saturação de água (Sw)</h3>
+<table>
+<thead><tr><th>Campo</th><th>Padrão ou, em branco</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Modelo de Sw</td><td>Archie</td><td>Archie, Simandoux (forma com n = 2) ou Indonésia</td></tr>
+<tr><td>Rw (água de formação), ohm·m</td><td>0,05 ILUSTRATIVO, com aviso</td><td>O programa não adivinha o Rw. Informe o da sua formação.</td></tr>
+<tr><td>a, m, n</td><td>1, 2, 2</td><td>Archie clássico. O Simandoux ignora n e usa 2.</td></tr>
+<tr><td>Rsh (folhelho), ohm·m</td><td>mediana de RT no folhelho</td><td>Só para Simandoux e Indonésia; sem folhelho identificável, 2,0.</td></tr>
+</tbody></table>
+<p>Archie: S<sub>w</sub> = (a R<sub>w</sub> / (φ<sup>m</sup> R<sub>t</sub>))<sup>1/n</sup>. Simandoux e Indonésia acrescentam a condutividade da argila e reduzem-se a Archie quando Vsh é zero. Com PHIE próxima de zero (menor que 0,001), a Sw fica indefinida (vazia), e não zero ou um.</p>
+<div class="aviso"><strong>O Rw é o parâmetro que mais pesa.</strong> Com o Rw em branco, a tela mostra o aviso amarelo "Rw não informado" e o cálculo usa 0,05 ohm·m, um valor ilustrativo. O resultado sai com esse viés. O capítulo 8 mostra, no poço de demonstração, quanto o net pay muda só com o Rw.</div>
+<h3>7.4 Cortes do net pay</h3>
+<p>Três limites definem as zonas: <b>Vsh máximo</b> (padrão 0,40), <b>PHIE mínima</b> (0,08) e <b>Sw máxima</b> (0,60). Uma amostra é <i>reservatório</i> se Vsh ≤ corte e PHIE ≥ corte; é <i>net pay</i> se, além disso, Sw ≤ corte. Esses padrões são convenções comuns de arenito: os valores corretos dependem da formação, do fluido e do critério da sua empresa.</p>
+<h3>7.5 Botões</h3>
+<p><b>Calcular</b> roda a interpretação. <b>Restaurar padrões</b> volta todos os campos ao valor inicial. Campo inválido (texto no lugar de número, valor fora do intervalo) mostra a mensagem junto do campo, em português, e nada é enviado; o servidor confere de novo e, se achar vários problemas, lista todos de uma vez.</p>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+{{> head}}
+  </head>
+  <body>
+{{> header}}
+    <main id="main">
+      <section class="page-head" aria-labelledby="hero-title">
+        <div class="container">
+          <p class="pill">{{ICON_CHART}}<span>Resultados e limites</span></p>
+          <h1 id="hero-title">O que foi medido, onde, <span class="accent">e o que não foi testado.</span></h1>
+          <p class="page-lead">Todos os números desta página são lidos dos arquivos de resultado do projeto durante a montagem do site. Nenhum foi digitado à mão.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="dts-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Poços reais</p>
+            <h2 id="dts-title">Previsão de DTS no FORCE 2020, <span class="accent">Mar do Norte.</span></h2>
+          </div>
+          <div class="stack">
+            <p><strong>Escopo:</strong> {{R_N_POCOS}} poços do Mar do Norte norueguês com DTS válido, {{R_N_AMOSTRAS}} amostras, validação deixando um poço inteiro de fora (LOWO). Erros em km/s, mediana entre poços.</p>
+{{R_TABELA_EXP02}}
+            <p>O modelo de IA (A2) tem RMSE menor que a física de Castagna (A0) em {{R_A2_A0_VENCE}} poços (Wilcoxon pareado, p {{R_A2_A0_P}}). A física com resíduo (A3) vence A0 em {{R_A3_A0_VENCE}}.</p>
+            <p class="notice"><strong>Ressalva honesta: A3 ≈ A2.</strong> A física com resíduo (RMSE {{R_A3_RMSE}} km/s) não superou o LightGBM puro ({{R_A2_RMSE}} km/s): ganhou em {{R_A3_A2_VENCE}} poços (p = {{R_A3_A2_P}}). Neste problema não houve diferença detectável entre as duas abordagens.</p>
+            <p class="notice"><strong>Limite de escopo.</strong> Os poços são do Mar do Norte (FORCE 2020). Nada foi validado em carbonatos nem fora desse conjunto, e a qualidade dos arquivos LAS não foi auditada além de um filtro de faixa e de um mínimo de 200 amostras por poço. Use o resultado como referência para dados parecidos, não como garantia para outra bacia.</p>
+            <p class="fonte">Dados: {{FORCE_ATRIBUICAO}} Os dados foram filtrados e processados pelo projeto; os valores acima são resultado do projeto, não do conjunto original.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="sw-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Poços sintéticos</p>
+            <h2 id="sw-title">Saturação de água em campo sintético: <span class="accent">um teto otimista.</span></h2>
+          </div>
+          <div class="stack">
+            <p><strong>Escopo:</strong> 20 poços SINTÉTICOS (dados ilustrativos, semente 42), gerados com o mesmo modelo de laminação que a inversão Rh/Rv usa. O resultado da inversão aqui é, de propósito, um teto otimista: confirmar exige poços reais com indução triaxial, que ainda não temos.</p>
+{{R_TABELA_EXP01}}
+            <p>Com rótulos de testemunho (6 % das amostras), o modelo híbrido B4b tem RMSE {{R_B4B_TEST}} contra {{R_B3_TEST}} do LightGBM puro (B3). Com rótulos densos, {{R_B4B_DENSO}} contra {{R_B3_DENSO}}. O Archie clássico fica em {{R_B0_DENSO}}.</p>
+            <p class="notice"><strong>Ressalva.</strong> Mesmo no caso mais favorável (gamma = 1), a inversão Rh/Rv sozinha perde para o LightGBM puro em {{R_B3_VENCE_B1B_G1}} poços. A vantagem está no modelo híbrido, não na inversão isolada.</p>
+            <h3>Robustez a outro modelo de mistura</h3>
+{{R_TABELA_EXP04}}
+            <p>Quando o gerador deixa de usar o modelo da inversão (gamma = 0,4), a inversão fechada piora de {{R_B1B_DENSO}} para {{R_B1B_G04}}, e o híbrido praticamente não muda ({{R_B4B_G04}}). Foi testado um único desvio de modelo, uma semente e poços verticais.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="inc-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Incerteza</p>
+            <h2 id="inc-title">Cobertura do intervalo <span class="accent">P10–P90.</span></h2>
+          </div>
+          <div class="stack">
+            <p><strong>Escopo:</strong> {{R_N_SEEDS}} seeds (42 a 46), cada uma com um campo sintético de 20 poços, validação deixando um poço de fora. A tabela mostra a média e o desvio-padrão <em>entre seeds</em> (não entre poços): primeiro a cobertura média de cada seed, depois a média e o desvio dessas {{R_N_SEEDS}} médias.</p>
+            <p>A meta de cobertura é 0,80. Com a calibração por poço (padrão), a cobertura média ficou em {{R_PICP_DENSO}} com rótulos densos, perto da meta, e em {{R_PICP_TEST}} com rótulos de testemunho, onde o intervalo fica conservador (largo demais). Com testemunho a dispersão entre seeds é grande: a cobertura variou de {{R_PICP_TEST_MIN}} a {{R_PICP_TEST_MAX}} conforme a seed.</p>
+{{R_TABELA_EXP03}}
+            <p class="notice"><strong>Limites.</strong> Cinco seeds ainda são poucos: o desvio-padrão entre seeds é ele mesmo incerto, e com testemunho é do tamanho da diferença entre as variantes. A cobertura de alguns poços fica bem abaixo da meta mesmo com a média perto dela (heterogeneidade entre poços). A escolha dos intervalos de testemunho usa a verdade do gerador, o que confunde a comparação entre variantes. O método "agrupado" chegou mais perto da meta com testemunho, mas não foi adotado, por falta de garantia formal.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="nao-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Limites</p>
+            <h2 id="nao-title">O que <span class="accent">não foi feito.</span></h2>
+          </div>
+          <div class="stack">
+            <ul class="dots dots-lg">
+              <li>Nenhuma validação em poços do Brasil, em carbonatos ou com indução triaxial real.</li>
+              <li>A rede neural com física embutida (PINN) está proposta, mas não foi programada.</li>
+              <li>A prova de unicidade da raiz da inversão Rh/Rv não foi feita (verificação numérica apenas), e a busca de anterioridade na literatura não foi feita.</li>
+              <li>As referências do documento técnico foram revisadas em 19/12/2026 por consulta a Crossref, Zenodo e catálogos. Algumas seguem marcadas como "referência não verificada na fonte primária" (por exemplo, as fórmulas atribuídas a Clavier e Stieber, Larionov, Simandoux e Timur); a lista do documento diz a situação de cada uma.</li>
+              <li>A cobertura de testes automatizados não foi medida.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+{{> footer}}
+  </body>
+</html>

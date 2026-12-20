@@ -1,0 +1,57 @@
+    <!-- Rodapé: marca e descrição, colunas de links, faixa do responsável e a linha de direitos. Sem redes sociais nem
+         newsletter. -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-about-col">
+            <a class="brand footer-brand" href="{{ROOT}}">
+              <img src="{{AROOT}}assets/apple-touch-icon.png" width="180" height="180" alt="" />
+              <span>PerfilerIA</span>
+            </a>
+            <p class="footer-about">Interpretação de perfis de poço com física petrofísica e inteligência artificial, com o escopo de validação de cada resultado à vista.</p>
+          </div>
+          <div class="footer-col">
+            <h2>O produto</h2>
+            <ul>
+              <li><a href="{{ROOT}}#funcoes">Funções</a></li>
+              <li><a href="{{ROOT}}como-funciona/">Como funciona</a></li>
+              <li><a href="{{ROOT}}resultados/">Resultados e limites</a></li>
+              <li><a href="{{ROOT}}#versoes">Versões</a></li>
+              <li><a href="{{ROOT}}#perguntas">Perguntas</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Documentação</h2>
+            <ul>
+              <li><a href="{{ROOT}}#instalar">Instalar e abrir</a></li>
+              <li><a href="{{ROOT}}guia/">Guia do usuário online</a></li>
+              <li><a href="{{ROOT}}guias/">PDFs e vídeos</a></li>
+              <li><a href="{{ROOT}}guia/dados-licencas-e-contato/">Dados e licenças</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-owner">
+          <div>
+            <p class="footer-owner-title">Responsável pelo produto: {{OWNER}}{{OWNER_NOTE}}.</p>
+            <p>Este site não grava cookies, não tem rastreadores e não carrega nada de terceiros. As telas mostram dados ILUSTRATIVOS (poços sintéticos); os resultados com dados reais vêm do conjunto FORCE 2020 (Mar do Norte). Dados: {{FORCE_ATRIBUICAO}}</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© {{YEAR}} PerfilerIA. Versão {{VERSION}}.</p>
+          <p>Alguns componentes (ampliação das telas e perguntas) vêm do
+            <a href="https://bgeneto.github.io/MDraft/">MDraft</a> (MIT, <a href="{{AROOT}}assets/LICENSE-MDraft.txt">licença</a>).</p>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+      <div class="lightbox-inner">
+        <button class="lightbox-close" type="button" data-lightbox-close aria-label="Fechar a imagem">×</button>
+        <button class="lightbox-prev" type="button" data-lightbox-prev aria-label="Anterior" hidden>‹</button>
+        <img data-lightbox-image alt="" />
+        <button class="lightbox-next" type="button" data-lightbox-next aria-label="Próxima" hidden>›</button>
+        <p class="lightbox-caption" id="lightbox-caption" data-lightbox-caption></p>
+      </div>
+    </dialog>
+
+    <script src="{{AROOT}}site.js" defer></script>

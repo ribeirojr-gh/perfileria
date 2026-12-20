@@ -1,0 +1,163 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:05.784
+Neste tutorial, você vai ler a ficha dos
+modelos e exportar o poço em CSV e em LAS.
+
+2
+00:00:05.934 --> 00:00:09.828
+Os dados são ilustrativos, e a
+voz é sintetizada localmente.
+
+3
+00:00:10.650 --> 00:00:15.070
+A tela Sobre os modelos mostra o que
+foi medido, em quais poços e onde o
+
+4
+00:00:15.070 --> 00:00:17.395
+modelo de DTS não deve ser usado.
+
+5
+00:00:17.545 --> 00:00:20.840
+Os números vêm dos resultados
+gravados do projeto.
+
+6
+00:00:21.850 --> 00:00:25.614
+Primeiro, o escopo e os dados:
+o FORCE 2020, com quarenta e
+
+7
+00:00:25.614 --> 00:00:27.637
+seis poços do Mar do Norte.
+
+8
+00:00:27.787 --> 00:00:31.158
+A tela traz a atribuição, a
+licença e o link da fonte.
+
+9
+00:00:32.183 --> 00:00:36.149
+A tabela do experimento compara
+quatro modelos pelo erro mediano, em
+
+10
+00:00:36.149 --> 00:00:40.065
+quilômetros por segundo, deixando um
+poço de fora de cada vez.
+
+11
+00:00:40.215 --> 00:00:43.838
+E as comparações pareadas dizem
+se a diferença é real: o p do
+
+12
+00:00:43.838 --> 00:00:47.762
+teste de Wilcoxon, e em quantos
+poços o segundo modelo vence.
+
+13
+00:00:48.783 --> 00:00:52.769
+Mais abaixo, a ficha do modelo
+embarcado: as variáveis, o alvo, o
+
+14
+00:00:52.769 --> 00:00:55.277
+erro mediano e a versão do LightGBM.
+
+15
+00:00:55.427 --> 00:01:01.501
+O SHA-256 identifica o arquivo do modelo,
+para você conferir que é o mesmo.
+
+16
+00:01:02.517 --> 00:01:05.348
+Para levar os resultados,
+abra a tela Exportar.
+
+17
+00:01:05.498 --> 00:01:11.142
+Ela oferece o CSV, para planilhas, e o
+LAS 2.0, para programas de petrofísica.
+
+18
+00:01:11.292 --> 00:01:16.090
+Cada formato sai só com as curvas,
+ou com a interpretação: Vsh, PHIE,
+
+19
+00:01:16.090 --> 00:01:18.337
+Sw e o indicador de net pay.
+
+20
+00:01:18.487 --> 00:01:22.921
+A tela avisa se a interpretação e o
+DTS previsto entram nos arquivos.
+
+21
+00:01:22.921 --> 00:01:25.406
+Aqui, os dois já foram calculados.
+
+22
+00:01:26.417 --> 00:01:29.279
+Clique em Baixar CSV, com interpretação.
+
+23
+00:01:29.429 --> 00:01:34.227
+O poço é de demonstração, então o nome
+do arquivo termina em ILUSTRATIVO, e uma
+
+24
+00:01:34.227 --> 00:01:36.835
+coluna marca os dados como sintéticos.
+
+25
+00:01:37.650 --> 00:01:42.216
+Este é o começo do arquivo: a
+profundidade, as curvas, Vsh, PHIE,
+
+26
+00:01:42.216 --> 00:01:46.872
+Sw, o net pay, o DTS previsto e a
+marca de dados ilustrativos.
+
+27
+00:01:47.683 --> 00:01:50.923
+Agora, o LAS 2.0, com a interpretação.
+
+28
+00:01:51.950 --> 00:01:56.880
+No cabeçalho do LAS, o nome do poço já
+traz o aviso de dados ilustrativos.
+
+29
+00:01:57.683 --> 00:01:59.152
+Recapitulando:
+
+30
+00:01:59.302 --> 00:02:01.616
+leia o escopo e os dados na ficha,
+
+31
+00:02:01.766 --> 00:02:04.699
+veja se a diferença
+entre os modelos é real,
+
+32
+00:02:04.849 --> 00:02:07.179
+exporte em CSV ou em LAS,
+
+33
+00:02:07.330 --> 00:02:09.370
+com ou sem a interpretação.
+
+34
+00:02:09.520 --> 00:02:13.934
+Essa foi a série de tutoriais. A
+narração usa voz sintetizada localmente,
+
+35
+00:02:13.934 --> 00:02:15.927
+e os dados são ilustrativos.

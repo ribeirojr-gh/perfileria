@@ -1,0 +1,44 @@
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{TITLE}}</title>
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <meta name="author" content="PerfilerIA" />
+    <meta name="robots" content="{{ROBOTS}}" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#03140b" />
+    {{CANONICAL_LINK}}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PerfilerIA" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="{{TITLE}}" />
+    <meta property="og:description" content="{{DESCRIPTION}}" />
+    <meta property="og:url" content="{{CANONICAL}}" />
+    <meta property="og:image" content="{{OG_IMAGE}}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logotipo do PerfilerIA, em verde, branco e amarelo, com o nome do produto." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{TITLE}}" />
+    <meta name="twitter:description" content="{{DESCRIPTION}}" />
+    <meta name="twitter:image" content="{{OG_IMAGE}}" />
+
+    <link rel="icon" href="{{AROOT}}assets/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="{{AROOT}}assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="{{AROOT}}styles.css" />
+    <script>
+      // O escuro é o padrão em qualquer sistema; só a escolha "light" do usuário (guardada) vira claro.
+      // Roda antes da pintura para a página não piscar; sem JS, o CSS já nasce escuro.
+      let theme = "dark";
+      try {
+        if (localStorage.getItem("perfileria-theme") === "light") theme = "light";
+      } catch {
+        // Sem acesso ao armazenamento (janela privada): fica no escuro.
+      }
+      document.documentElement.dataset.theme = theme;
+      if (theme === "light") {
+        document.querySelector('meta[name="color-scheme"]').content = "light";
+        document.querySelector('meta[name="theme-color"]').content = "#f4f9f6";
+      }
+    </script>
+    {{JSONLD_PAGE}}

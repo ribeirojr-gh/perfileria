@@ -1,0 +1,23 @@
+<h2>2. Instalar e abrir o programa</h2>
+<p class="lead">O PerfilerIA roda só no seu computador. Nada é enviado a um servidor externo.</p>
+<h3>2.1 O que você precisa</h3>
+<ul>
+<li>Python 3.10 ou mais novo (o projeto foi testado em 3.13) e um navegador atual.</li>
+<li>O código do projeto. Forma de distribuição (instalador, endereço do repositório): <span class="xxx">XXX</span>.</li>
+<li>As bibliotecas de cálculo (numpy, scipy, pandas, scikit-learn, lightgbm, lasio, matplotlib, tabulate) e as do servidor local (fastapi, uvicorn, python-multipart).</li>
+</ul>
+<h3>2.2 Instalar</h3>
+<p>Na pasta do projeto, com um ambiente virtual ativo:</p>
+<pre>pip install -e ".[web]"</pre>
+<p>O modelo de DTS e a interface já vêm dentro do pacote: não há nada para baixar depois.</p>
+<h3>2.3 Abrir</h3>
+<pre>python -m perfilpoco.api --port 8300</pre>
+<p>Depois abra <code>http://127.0.0.1:8300/</code> no navegador. A porta padrão é 8300; use <code>--port</code> para trocar. Para encerrar, volte ao terminal e pressione Ctrl+C.</p>
+<div class="aviso"><strong>Só no seu computador.</strong> O servidor escuta apenas o endereço 127.0.0.1 (não há opção para mudar isso) e recusa pedidos de outro endereço de rede ou de outro site aberto no navegador. O poço enviado fica na memória do servidor, sem banco de dados: ao encerrar o programa, ele some.</div>
+<h3>2.4 O que o programa não faz sozinho</h3>
+<ul>
+<li>Não guarda arquivos em disco entre sessões. Para ficar com o resultado, use a tela Exportar.</li>
+<li>Não tem contas, senhas nem cookies, e a interface não carrega fonte, script ou imagem de terceiros.</li>
+<li>Mantém no máximo 20 poços na memória (e cerca de 1,5 GB no total): ao passar de um dos dois limites, o mais antigo é descartado (a tela avisa "Poço não encontrado" se você tentar reabri-lo).</li>
+</ul>
+<p>Para preparar um ambiente de desenvolvimento ou rodar os testes, veja <code>docs/COMO_RODAR.md</code> no projeto.</p>

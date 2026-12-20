@@ -1,0 +1,20 @@
+<h2>12. Incerteza e núcleo de pesquisa</h2>
+<p class="lead">O que foi testado por trás das telas e por que o intervalo de incerteza ainda não aparece nelas.</p>
+<div class="aviso"><strong>Importante.</strong> Na versão {{VERSION}}, as telas <b>não mostram intervalo de incerteza (P10 a P90)</b> para Vsh, PHIE, Sw ou net pay. Os resultados da tela Interpretação são valores únicos, calculados por equações clássicas. Esta seção descreve o que o núcleo de pesquisa mediu, para você saber o que esperar de uma versão futura, e <b>não</b> descreve uma função que você possa acionar hoje.</div>
+<h3>12.1 O que existe no núcleo</h3>
+<ul>
+<li><b>Intervalo P10 a P90 por método conformal</b>, que trata o poço inteiro (e não a amostra de profundidade) como unidade, porque amostras do mesmo poço são muito parecidas entre si. O intervalo é calibrado deixando um poço de fora por vez e satura em 0 e 1.</li>
+<li><b>Modelos híbridos para Sw</b>: física mais uma correção de IA aprendida no espaço logit, que mantém 0 &lt; Sw &lt; 1 por construção.</li>
+<li><b>Inversão de resistividade horizontal e vertical (Rh, Rv)</b> para separar a areia do folhelho laminado.</li>
+</ul>
+<h3>12.2 O que os testes mostraram</h3>
+<p>Os testes foram feitos em <b>poços sintéticos</b>, em {{R_N_SEEDS}} campos gerados com sementes diferentes (42 a 46), 20 poços por campo, deixando um poço de fora. A meta de cobertura do intervalo é 0,80. Cobertura média, com desvio-padrão entre as sementes:</p>
+{{R_TABELA_EXP03}}
+<ul>
+<li>Com rótulos densos, a cobertura média do método padrão (por poço) foi {{R_PICP_DENSO}}, perto da meta.</li>
+<li>Com poucos rótulos (testemunho), o intervalo ficou largo demais ({{R_PICP_TEST}}) e variou muito de um campo para outro: de {{R_PICP_TEST_MIN}} a {{R_PICP_TEST_MAX}}.</li>
+<li>A cobertura média escondia poços com cobertura bem abaixo da meta. Um intervalo calibrado não garante, em cada poço, o nível nominal.</li>
+</ul>
+<div class="aviso"><strong>Limites destes testes.</strong> Dados sintéticos, gerados por um modelo mais favorável que a realidade; cinco sementes ainda são poucas (o desvio entre elas é ele mesmo incerto); nenhum poço real foi usado para o intervalo. Não há garantia formal de cobertura para este método.</div>
+<h3>12.3 O que muda para quem usa as telas</h3>
+<p>Sem intervalo, o programa não diz quão incerto é cada valor. As fontes de erro que você deve ter em mente são as que o cálculo lista: o Rw (capítulo 8), as linhas de base de GR, os expoentes a, m e n, e o fato de as equações serem as clássicas, pensadas para arenito. Para o resultado entrar num documento, mostre-o com uma faixa que você justifique (por exemplo, repetindo o cálculo com Rw e m plausíveis, como no capítulo 8).</p>

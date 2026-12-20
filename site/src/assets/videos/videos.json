@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "propaganda-perfileria-em-60-segundos",
+    "titulo": "PerfilerIA em 60 segundos",
+    "descricao": "Um minuto sobre o PerfilerIA, com cenas da interface real (dados ilustrativos): ler o LAS, conferir a qualidade, calcular Vsh, porosidade, Sw e net pay, prever o DTS e ver o escopo de validação de cada resultado.",
+    "tipo": "propaganda",
+    "duracao_s": 62.2,
+    "tamanho_bytes": 7781912,
+    "arquivos": {
+      "mp4": "propaganda-perfileria-em-60-segundos.mp4",
+      "vtt": "propaganda-perfileria-em-60-segundos.vtt",
+      "jpg": "propaganda-perfileria-em-60-segundos.jpg",
+      "md": "propaganda-perfileria-em-60-segundos.md"
+    }
+  },
+  {
+    "slug": "tutorial-01-primeiros-passos",
+    "titulo": "Primeiros passos no PerfilerIA",
+    "descricao": "Como abrir um poço de demonstração, enviar um arquivo LAS e ler os avisos de qualidade (QC). Dados ilustrativos.",
+    "tipo": "tutorial",
+    "duracao_s": 101.1,
+    "tamanho_bytes": 5326032,
+    "arquivos": {
+      "mp4": "tutorial-01-primeiros-passos.mp4",
+      "vtt": "tutorial-01-primeiros-passos.vtt",
+      "jpg": "tutorial-01-primeiros-passos.jpg",
+      "md": "tutorial-01-primeiros-passos.md"
+    }
+  },
+  {
+    "slug": "tutorial-02-curvas-e-qualidade",
+    "titulo": "Conferir as curvas e a qualidade do poço",
+    "descricao": "Como ler a tabela de curvas, o perfil e os avisos de qualidade (QC) de um poço, inclusive de um arquivo com defeitos. Dados ilustrativos.",
+    "tipo": "tutorial",
+    "duracao_s": 123.6,
+    "tamanho_bytes": 6533493,
+    "arquivos": {
+      "mp4": "tutorial-02-curvas-e-qualidade.mp4",
+      "vtt": "tutorial-02-curvas-e-qualidade.vtt",
+      "jpg": "tutorial-02-curvas-e-qualidade.jpg",
+      "md": "tutorial-02-curvas-e-qualidade.md"
+    }
+  },
+  {
+    "slug": "tutorial-03-interpretacao-petrofisica",
+    "titulo": "Interpretação petrofísica: Vsh, porosidade, Sw e net pay",
+    "descricao": "Como calcular o volume de argila, a porosidade efetiva, a saturação de água (Archie, Simandoux ou Indonésia) e o net pay, informar o Rw e ler as trilhas. Dados ilustrativos.",
+    "tipo": "tutorial",
+    "duracao_s": 132.2,
+    "tamanho_bytes": 8657828,
+    "arquivos": {
+      "mp4": "tutorial-03-interpretacao-petrofisica.mp4",
+      "vtt": "tutorial-03-interpretacao-petrofisica.vtt",
+      "jpg": "tutorial-03-interpretacao-petrofisica.jpg",
+      "md": "tutorial-03-interpretacao-petrofisica.md"
+    }
+  },
+  {
+    "slug": "tutorial-04-previsao-de-dts",
+    "titulo": "Previsão de DTS: o que o modelo faz e os seus limites",
+    "descricao": "Como prever o DTS (onda S) a partir das outras curvas, o escopo do modelo (FORCE 2020, Mar do Norte) e a ressalva honesta: o modelo embarcado não supera o LightGBM completo. Dados ilustrativos.",
+    "tipo": "tutorial",
+    "duracao_s": 133.7,
+    "tamanho_bytes": 8318299,
+    "arquivos": {
+      "mp4": "tutorial-04-previsao-de-dts.mp4",
+      "vtt": "tutorial-04-previsao-de-dts.vtt",
+      "jpg": "tutorial-04-previsao-de-dts.jpg",
+      "md": "tutorial-04-previsao-de-dts.md"
+    }
+  },
+  {
+    "slug": "tutorial-05-modelos-e-exportar",
+    "titulo": "Sobre os modelos e exportar em CSV e LAS",
+    "descricao": "Como ler a ficha dos modelos (dados, comparações e modelo embarcado) e como exportar o poço em CSV e LAS 2.0, com a interpretação e o DTS previsto. Dados ilustrativos.",
+    "tipo": "tutorial",
+    "duracao_s": 136.4,
+    "tamanho_bytes": 8591227,
+    "arquivos": {
+      "mp4": "tutorial-05-modelos-e-exportar.mp4",
+      "vtt": "tutorial-05-modelos-e-exportar.vtt",
+      "jpg": "tutorial-05-modelos-e-exportar.jpg",
+      "md": "tutorial-05-modelos-e-exportar.md"
+    }
+  }
+]

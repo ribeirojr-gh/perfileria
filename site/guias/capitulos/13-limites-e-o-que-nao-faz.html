@@ -1,0 +1,32 @@
+<h2>13. Limites e o que o programa NÃO faz</h2>
+<p class="lead">Leia este capítulo antes de usar um resultado fora da demonstração.</p>
+<h3>13.1 O que o programa NÃO faz</h3>
+<ul>
+<li><b>Não substitui o petrofísico.</b> Os resultados são estimativas com premissas visíveis. A decisão e a responsabilidade pela interpretação continuam com o profissional.</li>
+<li><b>Não identifica a litologia</b> nem escolhe sozinho o método, o Rw, os expoentes ou os cortes. Os padrões são convenções de arenito.</li>
+<li><b>Não calcula permeabilidade, volume de hidrocarboneto nem reservas.</b> A equação de permeabilidade de Timur existe só na biblioteca do projeto, sem tela.</li>
+<li><b>Não corrige efeitos de ambiente</b> (poço alargado, invasão, condições de lama) nem faz correção de profundidade entre corridas. O QC só avisa.</li>
+<li><b>Não mostra intervalo de incerteza</b> nas telas (capítulo 12).</li>
+<li><b>Não usa a inversão Rh/Rv nem o modelo híbrido de Sw</b> na interpretação das telas; estes estão só no núcleo de pesquisa e foram testados em dados sintéticos.</li>
+<li><b>Não prevê outras curvas além do DTS</b>, e a previsão de DTS não substitui o perfil dipolar medido.</li>
+<li><b>Não guarda nada</b> entre sessões e não envia dado para fora do computador.</li>
+</ul>
+<h3>13.2 Onde as validações acabam</h3>
+<table>
+<thead><tr><th>Assunto</th><th>O que foi validado</th><th>O que não foi</th></tr></thead>
+<tbody>
+<tr><td>Previsão de DTS</td><td>46 poços do Mar do Norte (FORCE 2020), deixando um poço de fora</td><td>Carbonatos, rochas ígneas, outras bacias, poços do Brasil</td></tr>
+<tr><td>Intervalo de incerteza</td><td>Campos sintéticos (5 sementes)</td><td>Qualquer poço real</td></tr>
+<tr><td>Inversão Rh/Rv</td><td>Sintético; verificação numérica de uma única raiz física</td><td>Poços reais com indução triaxial; prova de unicidade</td></tr>
+<tr><td>Qualidade dos LAS</td><td>Filtro de faixa e mínimo de 200 amostras por poço no treino</td><td>Auditoria dos arquivos de entrada</td></tr>
+<tr><td>Cobertura de testes automatizados</td><td colspan="2">Não medida</td></tr>
+</tbody></table>
+<h3>13.3 Boas práticas</h3>
+<ol>
+<li>Confira unidades e intervalo de profundidade na tela Poço antes de calcular.</li>
+<li>Informe o Rw. Se não souber, rode com dois ou três valores plausíveis e mostre a variação (capítulo 8).</li>
+<li>Troque o ρ<sub>ma</sub> se a matriz não for arenito.</li>
+<li>Guarde a tabela de parâmetros usados junto do arquivo exportado.</li>
+<li>Para um poço fora do Mar do Norte, trate a previsão de DTS como estimativa sem validação local.</li>
+<li>Os testes com poços sintéticos são um teto otimista: um bom resultado neles não vale para o seu poço.</li>
+</ol>

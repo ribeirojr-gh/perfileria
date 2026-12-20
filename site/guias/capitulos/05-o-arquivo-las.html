@@ -1,0 +1,32 @@
+<h2>5. O arquivo LAS e as curvas</h2>
+<p class="lead">Como o programa lê o LAS e dá nomes padronizados às curvas.</p>
+<h3>5.1 O que é lido</h3>
+<p>O LAS é o formato de texto padrão de perfis de poço. O PerfilerIA lê as versões 1.2 e 2.0. A primeira curva do arquivo é sempre tratada como a profundidade, seja ela chamada DEPT, MD ou TDEP, e a unidade (metros ou pés) vem do cabeçalho. O valor nulo −999,25 vira vazio.</p>
+<p>Se a profundidade não estiver em ordem crescente, as amostras são reordenadas e a tela Poço avisa. Amostras sem profundidade numérica são descartadas, com aviso.</p>
+<h3>5.2 Nomes padronizados</h3>
+<p>Cada empresa nomeia as curvas de um jeito. A leitura converte os nomes mais comuns para um nome padronizado, que é o usado nos cálculos:</p>
+<table>
+<thead><tr><th>Nome padronizado</th><th>Exemplos de nomes aceitos</th></tr></thead>
+<tbody>
+<tr><td>GR (raios gama)</td><td>GR, GRC</td></tr>
+<tr><td>RT (resistividade profunda)</td><td>RDEP, ILD, LLD, HLLD, AT90, RT</td></tr>
+<tr><td>RHOB (densidade)</td><td>RHOB, RHOZ</td></tr>
+<tr><td>NPHI (neutrão)</td><td>NPHI, TNPH, NPOR</td></tr>
+<tr><td>DT (sônico compressional)</td><td>DT, DTC, DTCO, AC</td></tr>
+<tr><td>DTS (sônico de cisalhamento)</td><td>DTS, DTSM</td></tr>
+<tr><td>CALI (caliper)</td><td>CALI, CAL, HCAL, C1</td></tr>
+</tbody></table>
+<p>Se duas curvas caem no mesmo nome padronizado, a primeira mantém o nome e a segunda vira <code>ALT_&lt;nome original&gt;</code>. O que o programa não reconhece continua no poço com o nome original (limpo de caracteres especiais) e aparece na tabela de curvas, mas não entra nos cálculos.</p>
+<h3>5.3 Quais curvas cada função exige</h3>
+<table>
+<thead><tr><th>Função</th><th>Curvas necessárias</th></tr></thead>
+<tbody>
+<tr><td>Ver o poço e o perfil</td><td>qualquer; as trilhas usam as que existirem</td></tr>
+<tr><td>Interpretação (Vsh, PHIE, Sw, net pay)</td><td>GR, RHOB, NPHI e RT</td></tr>
+<tr><td>Previsão de DTS</td><td>DT, GR, RHOB, NPHI e RT</td></tr>
+</tbody></table>
+<p>Faltando uma delas, a função responde com uma mensagem que lista as curvas ausentes e as que o poço tem. Uma curva só conta como presente se tiver ao menos 10 valores válidos.</p>
+<h3>5.4 Unidades convertidas e avisadas</h3>
+<p>O programa não converte nada em silêncio. Quando converte, a lista de avisos da interpretação diz o que fez: NPHI em porcentagem vira v/v (dividido por 100), RHOB em kg/m³ vira g/cm³, DT em µs/m vira µs/ft, e valores de RT menores ou iguais a zero viram vazio. Profundidade em pés: as espessuras do resumo são convertidas para metros.</p>
+<h3>5.5 Interpretação pronta não entra como entrada</h3>
+<p>Nos dados do concurso FORCE 2020, a litologia e a confiança dela já são uma interpretação. A leitura do projeto as marca com o prefixo <code>INTERP_</code> e os modelos de IA se recusam a usá-las como entrada, para a resposta não vazar para dentro do treino. Isso vale para os experimentos; as telas só recebem o seu LAS e usam as curvas medidas.</p>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+{{> head}}
+  </head>
+  <body>
+{{> header}}
+    <main id="main">
+      <section class="page-head" aria-labelledby="hero-title">
+        <div class="container">
+          <p class="pill">{{ICON_LAYERS}}<span>Como funciona</span></p>
+          <h1 id="hero-title">A física calcula, <span class="accent">a IA corrige o resíduo.</span></h1>
+          <p class="page-lead">O PerfilerIA calcula cada grandeza por equações publicadas. Um modelo de IA só entra para corrigir o que a física erra, e a incerteza vai junto do resultado. Os testes deixam poços inteiros de fora.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="fluxo-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">O fluxo</p>
+            <h2 id="fluxo-title">Do arquivo LAS ao resultado, <span class="accent">sem sair do computador.</span></h2>
+          </div>
+          <figure class="diagrama">
+{{> diagrama}}
+            <figcaption>Fluxo do programa. Interpretar e prever DTS são independentes; os dois usam o poço conferido.</figcaption>
+          </figure>
+          <p class="notice section-note"><strong>O que está nas telas.</strong> Esta página descreve o núcleo científico. Na versão {{VERSION}}, as telas usam as equações clássicas (Vsh, porosidade, Archie, Simandoux, Indonésia, net pay) e o modelo embarcado de DTS. A inversão Rh/Rv, os modelos híbridos de S<sub>w</sub> e o intervalo P10–P90 foram testados em poços sintéticos e <b>ainda não têm tela</b>. Veja o <a href="{{ROOT}}guia/">guia do usuário</a>.</p>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="fisica-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">1 · Física petrofísica</p>
+            <h2 id="fisica-title">Equações clássicas, <span class="accent">como publicadas.</span></h2>
+            <p>Cada método tem a referência no documento técnico, e o parâmetro usado aparece na tela.</p>
+          </div>
+          <div class="grid-2">
+            <article class="card feature-card">
+              <h3>Volume de argila</h3>
+              <p>Índice de raios gama <code>I<sub>GR</sub> = (GR − GR<sub>areia</sub>) / (GR<sub>folhelho</sub> − GR<sub>areia</sub>)</code>, convertido em V<sub>sh</sub> por método linear, Larionov (1969), Clavier (1971) ou Stieber (1970). Os métodos não lineares ficam abaixo do linear, que é o limite superior.</p>
+            </article>
+            <article class="card feature-card">
+              <h3>Porosidade</h3>
+              <p>Densidade <code>φ<sub>D</sub> = (ρ<sub>ma</sub> − ρ<sub>b</sub>) / (ρ<sub>ma</sub> − ρ<sub>f</sub>)</code>, sônico de Wyllie (1956) e a combinação densidade–neutrão, com média própria para zonas de gás. Porosidade efetiva: <code>φ<sub>e</sub> = φ<sub>t</sub> − V<sub>sh</sub> φ<sub>sh</sub></code>.</p>
+            </article>
+            <article class="card feature-card">
+              <h3>Saturação de água</h3>
+              <p>Archie (1942): <code>S<sub>w</sub> = (a R<sub>w</sub> / (φ<sup>m</sup> R<sub>t</sub>))<sup>1/n</sup></code>. Em rochas argilosas, Simandoux modificado (1963) ou Indonesia (Poupon e Leveaux, 1971). A água de formação é corrigida por temperatura (Arps, 1953).</p>
+            </article>
+            <article class="card feature-card">
+              <h3>Areias laminadas</h3>
+              <p>Thomas–Stieber (1975) estima a fração laminada. Com R<sub>h</sub> e R<sub>v</sub>, a inversão fechada resolve uma equação do segundo grau em V<sub>lam</sub> e escolhe a raiz fisicamente viável. A condição de uma única raiz viável foi verificada numericamente; <strong>a prova ainda não existe</strong>.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="ia-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">2 · Inteligência artificial</p>
+            <h2 id="ia-title">A IA aprende <span class="accent">só o erro da física.</span></h2>
+          </div>
+          <div class="stack">
+            <p>No modelo híbrido, a rede (LightGBM) aprende só o erro da física no espaço logit da saturação: <code>logit Ŝ<sub>w</sub> = logit S<sub>w</sub><sup>física</sup> + g<sub>IA</sub>(curvas)</code>. Isso mantém 0 &lt; S<sub>w</sub> &lt; 1 por construção. Para a onda S (DTS), a base física é a linha de lamitos de Castagna (1985) e a IA corrige o resíduo.</p>
+            <p>O treino usa só curvas observáveis. As colunas de interpretação do concurso (litologia e a confiança dela) são bloqueadas como entrada por uma verificação no código.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="inc-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">3 · Incerteza e validação</p>
+            <h2 id="inc-title">A unidade de teste é <span class="accent">o poço inteiro.</span></h2>
+          </div>
+          <div class="stack">
+            <p>Amostras de profundidade do mesmo poço são autocorrelacionadas. Por isso o intervalo P10–P90 é calibrado por método conformal agrupado por poço, e a validação deixa um poço inteiro de fora a cada rodada (leave-one-well-out). As comparações entre modelos usam o teste de Wilcoxon pareado por poço.</p>
+            <p>Uma auditoria da cobertura do intervalo achou e corrigiu uma falha: o intervalo nunca chegava a S<sub>w</sub> = 1, e as linhas de zona de água ficavam sem cobertura possível. Os números atuais estão em <a href="{{ROOT}}resultados/">Resultados e limites</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="dados-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Dados</p>
+            <h2 id="dados-title">De onde vêm <span class="accent">os números.</span></h2>
+          </div>
+          <div class="grid-2">
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_DATABASE}}</div>
+              <h3>Poços reais</h3>
+              <p>FORCE 2020, Mar do Norte norueguês (previsão de DTS). {{FORCE_ATRIBUICAO}}</p>
+            </article>
+            <article class="card feature-card">
+              <div class="icon-box">{{ICON_FLASK}}</div>
+              <h3>Poços sintéticos</h3>
+              <p>Um gerador próprio de campo laminado com a verdade conhecida. Serve de banco de testes e de demonstração, sempre rotulado como dado ilustrativo, e é mais favorável que a realidade.</p>
+            </article>
+          </div>
+          <p class="fonte section-note">As equações completas, com referências e o rastreio de cada afirmação até o código e os testes, estão no documento técnico em PDF, na página <a href="{{ROOT}}guias/#pdfs">Guias e vídeos</a>.</p>
+        </div>
+      </section>
+    </main>
+{{> footer}}
+  </body>
+</html>

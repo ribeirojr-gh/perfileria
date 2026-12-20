@@ -1,0 +1,22 @@
+<h2>14. Solução de problemas</h2>
+<p class="lead">As mensagens que a interface mostra, o que significam e o que fazer.</p>
+<table>
+<thead><tr><th>Mensagem ou sintoma</th><th>Causa provável</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr><td>"O arquivo não parece um LAS: faltam as seções ~Version/~Curve e ~ASCII (~A)."</td><td>O arquivo não é LAS (outro formato, ou texto qualquer)</td><td>Abra o arquivo num editor de texto e confira as linhas que começam com ~. Reexporte do software de origem como LAS 1.2 ou 2.0.</td></tr>
+<tr><td>"O arquivo precisa ter a extensão .las."</td><td>Extensão diferente (.txt, .dat)</td><td>Renomeie para .las se o conteúdo for LAS.</td></tr>
+<tr><td>Arquivo maior que 50 MB, mais de 500 000 linhas ou mais de 200 curvas</td><td>Limites do envio</td><td>Divida o poço em intervalos de profundidade ou exclua curvas que você não usa, e envie de novo.</td></tr>
+<tr><td>"O LAS não tem dados" ou "Não consegui ler o LAS"</td><td>Seção ~ASCII vazia ou LAS malformado</td><td>Confira o número de colunas e se o valor nulo está declarado. Reabra o arquivo no software de origem.</td></tr>
+<tr><td>"Curvas necessárias ausentes ou sem dados: …"</td><td>A função exige uma curva que o poço não tem (capítulo 5)</td><td>Confira a tabela de curvas. Se o nome não é reconhecido, renomeie a curva no LAS (por exemplo, RHOZ para RHOB).</td></tr>
+<tr><td>Aviso "Curva X: N % dos valores fora da faixa plausível; confira a unidade"</td><td>Unidade diferente da esperada (por exemplo NPHI em %)</td><td>Verifique a unidade no cabeçalho. NPHI em % e RHOB em kg/m³ são convertidos e avisados na interpretação; outras unidades não.</td></tr>
+<tr><td>"Sw &gt; 1 em X % das amostras de reservatório"</td><td>Rw alto, m baixo ou RT em unidade errada</td><td>Revise o Rw e os expoentes (capítulos 7 e 8).</td></tr>
+<tr><td>"Rw não informado"</td><td>Campo Rw em branco</td><td>Preencha o Rw da formação.</td></tr>
+<tr><td>"GR sem contraste (percentil 95 &lt;= percentil 5): informe gr_clean e gr_shale"</td><td>O percentil 95 do GR é menor ou igual ao percentil 5 (poço quase uniforme)</td><td>Digite o GR do arenito limpo e o do folhelho.</td></tr>
+<tr><td>"Parâmetros inválidos: …"</td><td>Valor fora do permitido (por exemplo ρ<sub>f</sub> maior que ρ<sub>ma</sub>)</td><td>Corrija os campos listados; todos os problemas vêm de uma vez.</td></tr>
+<tr><td>"Poço não encontrado (talvez descartado: o servidor guarda no máximo 20 poços em memória). Envie o arquivo de novo."</td><td>O poço foi descartado ou o programa foi reiniciado</td><td>Carregue o poço de novo na tela Início.</td></tr>
+<tr><td>"mais de 10 % das amostras fora da faixa vista no treino" (previsão de DTS)</td><td>As curvas estão fora do que o modelo viu</td><td>Trate a previsão como extrapolação; confira unidades.</td></tr>
+<tr><td>"Não foi possível carregar a lista" no seletor da tela Início</td><td>O servidor não respondeu</td><td>Confira se o terminal ainda está rodando o programa; reabra-o (capítulo 2).</td></tr>
+<tr><td>Página em branco ou "O PerfilerIA precisa de JavaScript"</td><td>JavaScript desativado no navegador</td><td>Ative o JavaScript para o endereço 127.0.0.1. A interface do programa precisa dele; o site e este guia, não.</td></tr>
+<tr><td>"O servidor recusou a requisição (origem ou endereço não permitidos)." (erro 403)</td><td>O servidor só aceita 127.0.0.1</td><td>Abra <code>http://127.0.0.1:8300/</code> no próprio computador.</td></tr>
+</tbody></table>
+<p>Se a mensagem não está na lista, copie o texto inteiro e o nome da tela. Canal de suporte: <span class="xxx">XXX</span>.</p>

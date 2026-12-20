@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+{{> head}}
+    <script type="application/ld+json">
+{{VIDEO_JSONLD}}
+    </script>
+  </head>
+  <body>
+{{> header}}
+    <!-- Guias e vídeos. Os PDFs e os vídeos são arquivos deste site (nada de YouTube nem CDN). Os cartões dos vídeos e
+         o tamanho dos PDFs são gerados pela montagem (media() em scripts/build_site.py), não escritos aqui. -->
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="container hero-inner">
+          <p class="pill">{{ICON_FILE_CHECK}}<span>Guias, PDFs e tutoriais</span></p>
+          <h1 id="hero-title">Guias e <span class="accent">vídeos.</span></h1>
+          <p class="hero-lead">O guia do usuário online e em PDF, um folheto de uma página, o documento técnico e vídeos curtos com legendas e transcrição que mostram o uso passo a passo. Tudo neste site, para ler ou baixar.</p>
+          <nav class="actions actions-center" aria-label="Ir para uma parte da página">
+            <a class="btn btn-primary" href="#pdfs">{{ICON_DOWNLOAD}}PDFs</a>
+            <a class="btn btn-outline" href="{{ROOT}}guia/">{{ICON_BOOK}}Guia online</a>
+            <a class="btn btn-outline" href="#videos">{{ICON_PLAY}}Vídeos</a>
+          </nav>
+        </div>
+      </section>
+
+      <section id="pdfs" class="section section-alt" aria-labelledby="pdfs-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">PDFs</p>
+            <h2 id="pdfs-title">Para baixar, imprimir <span class="accent">e citar.</span></h2>
+            <p>As figuras mostram dados ILUSTRATIVOS. O documento técnico tem o rastreio de cada afirmação até o código e os testes.</p>
+          </div>
+          <div class="grid-3 pdf-grid">
+            {{PDF_GUIA}}
+            {{PDF_FOLHETO}}
+            {{PDF_TECNICO}}
+          </div>
+        </div>
+      </section>
+
+      <section id="guia" class="section" aria-labelledby="guia-title">
+        <div class="container split">
+          <div class="split-copy">
+            <p class="tag">Guia online</p>
+            <h2 id="guia-title">O mesmo guia, <span class="accent">sem baixar nada.</span></h2>
+            <p class="split-lead">{{N_CAPITULOS}} capítulos, do arquivo LAS à exportação, com as capturas de tela, as tabelas e os limites de cada resultado. Cada afirmação do guia aponta para o código ou o teste que a sustenta.</p>
+            <div class="actions">
+              <a class="btn btn-primary btn-arrow" href="{{ROOT}}guia/">Abrir o guia online</a>
+              <a class="btn btn-outline" href="{{GUIDE_HREF}}">{{ICON_DOWNLOAD}}Guia em PDF</a>
+            </div>
+          </div>
+          <div class="card feature-card">
+            <h3>Por onde começar</h3>
+            <ul class="dots">
+              <li><a href="{{ROOT}}guia/instalar-e-abrir/">Instalar e abrir</a></li>
+              <li><a href="{{ROOT}}guia/carregar-um-poco/">Carregar um poço</a></li>
+              <li><a href="{{ROOT}}guia/interpretacao/">Interpretação petrofísica</a></li>
+              <li><a href="{{ROOT}}guia/previsao-de-dts/">Previsão de DTS</a></li>
+              <li><a href="{{ROOT}}guia/limites-e-o-que-nao-faz/">Limites e o que o programa não faz</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="videos" class="section section-alt" aria-labelledby="videos-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="tag">Vídeos ({{N_VIDEOS}})</p>
+            <h2 id="videos-title">O programa <span class="accent">em uso.</span></h2>
+            <p>Cada vídeo tem legendas em português e a transcrição completa logo abaixo. O vídeo só começa a baixar quando você clica em reproduzir.</p>
+          </div>
+          {{VIDEO_FEATURED}}
+          <p class="tag videos-label">Tutoriais</p>
+          <div class="grid-3 videos-grid">
+          {{VIDEO_CARDS}}
+          </div>
+          <p class="fonte">Dados: {{FORCE_ATRIBUICAO}}</p>
+          <p class="notice videos-note">A narração é uma voz sintetizada por computador (gerada localmente). As telas são de uma instalação com poços SINTÉTICOS de demonstração: nenhum dado de campo aparece nos vídeos.</p>
+        </div>
+      </section>
+    </main>
+{{> footer}}
+  </body>
+</html>
