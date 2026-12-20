@@ -4,7 +4,7 @@ Um minuto sobre o PerfilerIA, com cenas da interface real (dados ilustrativos): 
 
 Duração: 1 min 02 s. Narração com voz sintética feminina, gerada no próprio computador (Kokoro, voz pf_dora). Todos os dados mostrados são ILUSTRATIVOS.
 
-Este é o PerfilerIA: interpretação de perfis de poço, com física e inteligência artificial.
+Este é o PerfilerIA: interpretação de perfis de poço, com ciência e inteligência artificial.
 
 ## Abrir um poço
 

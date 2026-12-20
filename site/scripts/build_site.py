@@ -81,11 +81,11 @@ XXX = '<span class="xxx">XXX</span>'
 #: (modelo, destino, título, descrição). O destino define a rota: ``resultados/index.html`` é servido em ``/resultados/``.
 PAGES = [
     ("index.html", "index.html",
-     "PerfilerIA: perfis de poço interpretados com física e IA, com o escopo à vista",
+     "PerfilerIA: perfis de poço interpretados com ciência e IA, com o escopo à vista",
      "Leia arquivos LAS, confira as curvas e calcule volume de argila, porosidade, saturação de água e net pay por "
      "equações clássicas; um modelo de IA estima o DTS. Roda no seu computador, com o escopo de validação de cada resultado."),
     ("como-funciona.html", "como-funciona/index.html",
-     "Como funciona o PerfilerIA: física, IA e incerteza",
+     "Como funciona o PerfilerIA: ciência, IA e incerteza",
      "As equações petrofísicas, o modelo híbrido (física mais resíduo de IA), o intervalo conformal por poço e a "
      "validação deixando um poço inteiro de fora."),
     ("resultados.html", "resultados/index.html",
